@@ -1,0 +1,13 @@
+context AsciiEndTransmission /* Shallow phase for 5.2. open or concluded. A transmission is not a gUFO class in this closure. The constants are machine state, not a gUFO class and not a second enumeration of an OWL class. This context extends nothing. */
+
+sets
+  Phase /* open or concluded. A transmission is not a gUFO class in this closure. */
+
+constants
+  open
+  concluded
+
+axioms
+  @phases partition(Phase,{open},{concluded}) /* The two phases are distinct and exhaust Phase. */
+
+end

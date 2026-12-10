@@ -1,0 +1,24 @@
+machine EndHeading /* Clause 5.2 gives start of text the effect of terminating a heading. */
+
+sees AsciiEndHeading
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ heading
+  end
+
+  event endHeading /* Clause 5.2 gives start of text the effect of terminating a heading. */
+  where
+  @grd_phase phase=heading
+  then
+  @act_phase phase ≔ headingClosed
+  end
+
+end

@@ -37,6 +37,13 @@ ontology/references.ttl        citation records. Not an import of another code o
 ontology/clauses.ttl           leaf manifest
 ontology/coverage.ttl          one Coverage- entry per leaf
 docs/clause-map.md             clause to phase map and reference rows
+eventb/                        Camille developments and the coverage registry
 ```
 
 The reference rows are in `docs/clause-map.md` and in each module comment, ahead of the axioms.
+
+## Event-B
+
+`references/rfc20.html` is the sentence. Camille text under `eventb/` is the formalization of the transitions that reading selects. `eventb/behavior-coverage.ttl` is the registry. It imports `https://hiltonroscoe.com/ns/gufo/eventb-coverage#` and does not import an ASCII module. No reasoned module imports that vocabulary. Rodin project saves are not committed. The ontology text remains CC BY 4.0.
+
+Shift out and shift in are two developments on `ascii:ShiftedSpan`, because the after-states differ. Backspace, line feed, carriage return, space, delete, the heading and text bounds, end of transmission, and end of block each have their own development. International use of the marked graphics is enabled only when the parties agree. Collation order and the separator hierarchy stay in OWL. A host break, a new-line agreement, and the other optional control effects are recorded, because the edition does not choose one after-state.

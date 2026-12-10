@@ -1,0 +1,24 @@
+machine EndText /* Clause 5.2 ends a text that start of text began. */
+
+sees AsciiEndText
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ text
+  end
+
+  event endText /* Clause 5.2 ends a text that start of text began. */
+  where
+  @grd_phase phase=text
+  then
+  @act_phase phase ≔ textEnded
+  end
+
+end

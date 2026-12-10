@@ -1,0 +1,13 @@
+context AsciiDelete /* Shallow phase for 5.2. marked or obliterated. The mark is not a second character class. The constants are machine state, not a gUFO class and not a second enumeration of an OWL class. This context extends nothing. */
+
+sets
+  Phase /* marked or obliterated. The mark is not a second character class. */
+
+constants
+  marked
+  obliterated
+
+axioms
+  @phases partition(Phase,{marked},{obliterated}) /* The two phases are distinct and exhaust Phase. */
+
+end

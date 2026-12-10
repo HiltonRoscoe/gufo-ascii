@@ -1,0 +1,13 @@
+context AsciiSpace /* Shallow phase for 5.3. placed or forward. The printing position is not a gUFO class. The constants are machine state, not a gUFO class and not a second enumeration of an OWL class. This context extends nothing. */
+
+sets
+  Phase /* placed or forward. The printing position is not a gUFO class. */
+
+constants
+  placed
+  forward
+
+axioms
+  @phases partition(Phase,{placed},{forward}) /* The two phases are distinct and exhaust Phase. */
+
+end

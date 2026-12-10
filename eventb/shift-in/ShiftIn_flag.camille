@@ -1,0 +1,32 @@
+machine ShiftIn_flag /* Superposition. phase is retained. doneFlag records that the after-state holds. The gluing invariant is phase = standard exactly when doneFlag is TRUE. */
+
+refines ShiftIn
+
+sees AsciiShiftIn
+
+variables
+  phase /* Retained from ShiftIn. */
+  doneFlag /* The after-state holds. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag doneFlag∈BOOL
+  @glue phase=standard⇔doneFlag=TRUE /* Gluing invariant. The flag is true exactly in the after-state. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ outside
+  @init_flag doneFlag ≔ FALSE
+  end
+
+  event shiftIn /* Same enabling condition as the abstract event. Sets the flag as the phase becomes standard. */
+  refines shiftIn
+  where
+  @grd_phase phase=outside
+  then
+  @act_phase phase ≔ standard
+  @act_flag doneFlag ≔ TRUE
+  end
+
+end

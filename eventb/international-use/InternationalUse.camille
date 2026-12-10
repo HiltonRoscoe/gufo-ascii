@@ -1,0 +1,27 @@
+machine InternationalUse /* Clause 4.2 withholds the marked graphics from international interchange until the sender and the recipient agree. */
+
+sees AsciiInternationalUse
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ withheld
+  end
+
+  event useInternational /* Clause 4.2 withholds the marked graphics from international interchange until the sender and the recipient agree. */
+  any agreed
+  where
+  @grd_phase phase=withheld
+  @grd_agreed agreed∈BOOL
+  @grd_ready agreed=TRUE
+  then
+  @act_phase phase ≔ permitted
+  end
+
+end

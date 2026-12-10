@@ -1,0 +1,13 @@
+context AsciiEndText /* Shallow phase for 5.2. text or textEnded. A text is not a gUFO class in this closure. The constants are machine state, not a gUFO class and not a second enumeration of an OWL class. This context extends nothing. */
+
+sets
+  Phase /* text or textEnded. A text is not a gUFO class in this closure. */
+
+constants
+  text
+  textEnded
+
+axioms
+  @phases partition(Phase,{text},{textEnded}) /* The two phases are distinct and exhaust Phase. */
+
+end

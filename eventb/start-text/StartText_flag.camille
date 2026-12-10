@@ -1,0 +1,32 @@
+machine StartText_flag /* Superposition. phase is retained. doneFlag records that the after-state holds. The gluing invariant is phase = text exactly when doneFlag is TRUE. */
+
+refines StartText
+
+sees AsciiStartText
+
+variables
+  phase /* Retained from StartText. */
+  doneFlag /* The after-state holds. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag doneFlag∈BOOL
+  @glue phase=text⇔doneFlag=TRUE /* Gluing invariant. The flag is true exactly in the after-state. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_flag doneFlag ≔ FALSE
+  end
+
+  event startText /* Same enabling condition as the abstract event. Sets the flag as the phase becomes text. */
+  refines startText
+  where
+  @grd_phase phase=idle
+  then
+  @act_phase phase ≔ text
+  @act_flag doneFlag ≔ TRUE
+  end
+
+end

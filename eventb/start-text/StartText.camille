@@ -1,0 +1,24 @@
+machine StartText /* Clause 5.2 opens a text, the sequence that is transmitted as one entity. */
+
+sees AsciiStartText
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event startText /* Clause 5.2 opens a text, the sequence that is transmitted as one entity. */
+  where
+  @grd_phase phase=idle
+  then
+  @act_phase phase ≔ text
+  end
+
+end

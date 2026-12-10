@@ -1,0 +1,32 @@
+machine EndBlock_flag /* Superposition. phase is retained. doneFlag records that the after-state holds. The gluing invariant is phase = blockEnded exactly when doneFlag is TRUE. */
+
+refines EndBlock
+
+sees AsciiEndBlock
+
+variables
+  phase /* Retained from EndBlock. */
+  doneFlag /* The after-state holds. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag doneFlag∈BOOL
+  @glue phase=blockEnded⇔doneFlag=TRUE /* Gluing invariant. The flag is true exactly in the after-state. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_flag doneFlag ≔ FALSE
+  end
+
+  event endBlock /* Same enabling condition as the abstract event. Sets the flag as the phase becomes blockEnded. */
+  refines endBlock
+  where
+  @grd_phase phase=open
+  then
+  @act_phase phase ≔ blockEnded
+  @act_flag doneFlag ≔ TRUE
+  end
+
+end
