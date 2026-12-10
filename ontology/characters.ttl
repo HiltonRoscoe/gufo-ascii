@@ -1,0 +1,765 @@
+@prefix ascii: <https://hiltonroscoe.com/ns/gufo/ascii#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#characters> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ascii#> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:label "gUFO-ASCII characters"@en ;
+    rdfs:comment """
+        Modeled edition: RFC 20, 16 October 1969, copying the USAS X3.4-1968 code table.
+        The spine imports http://purl.org/nemo/gufo# and
+        https://hiltonroscoe.com/ns/gufo/markup# and no other ontology.
+        Those two imports are not reference-table rows.
+
+        USAS X3.4-1968. The RFC copies that table. No ontology models that edition.
+        T4 citation: markup:ReferencedPublication. No class of that document is
+        declared in this namespace. The code classes belong here because the RFC
+        states that table.
+
+        ANSI X3.4, undated. The family track identifier. It names neither the
+        1968 edition nor the 1986 edition. T4 citation. Not an import.
+
+        ANSI X3.4-1986. A later national edition named by the family, not the
+        edition this RFC copies. The bare name ASCII ordinarily meaning the
+        latest issue does not make the 1986 axioms hold, and the edition strings
+        do not match. T4 citation. Not an import. Not a subclass.
+
+        ECMA-6, the ISO 7-bit set. A different standard grouped in the family.
+        T4 citation. Not an import. No ECMA class is declared here.
+
+        The RFC info page is the same document as the modeled edition.
+        The appendixes named in the notes are not in the pinned text. T4 citation.
+        Their rules are not axioms. Grove, XDM, functions, serialization, XML,
+        SGML, and Unicode are not incorporated.
+    """@en .
+
+ascii:Character a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ; owl:unionOf ( ascii:ControlCharacter ascii:GraphicCharacter ascii:DeleteCharacter ) ] ;
+    rdfs:label "character"@en ;
+    skos:definition "A character of the seven-bit code: a control, a graphic, or delete."@en ;
+    cov:clauseNumber "4.1" , "4.2" , "5.2" , "5.3" .
+
+ascii:ControlCharacter a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf ascii:Character ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( ascii:nul ascii:soh ascii:stx ascii:etx ascii:eot ascii:enq ascii:ack ascii:bel ascii:backspace ascii:horizontalTab ascii:lineFeed ascii:verticalTab ascii:formFeed ascii:carriageReturn ascii:shiftOut ascii:shiftIn ascii:dataLinkEscape ascii:deviceControl1 ascii:deviceControl2 ascii:deviceControl3 ascii:deviceControl4 ascii:negativeAcknowledge ascii:synchronousIdle ascii:endOfTransmissionBlock ascii:cancel ascii:endOfMedium ascii:substitute ascii:escape ascii:fileSeparator ascii:groupSeparator ascii:recordSeparator ascii:unitSeparator ) ] ;
+    rdfs:label "control character"@en ;
+    skos:definition "A character in column 0 or column 1. Delete is not one of these."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:GraphicCharacter a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf ascii:Character ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( ascii:space ascii:exclamation ascii:quotation ascii:numberSign ascii:dollarSign ascii:percentSign ascii:ampersand ascii:apostrophe ascii:leftParenthesis ascii:rightParenthesis ascii:asterisk ascii:plusSign ascii:comma ascii:hyphen ascii:fullStop ascii:solidus ascii:digit0 ascii:digit1 ascii:digit2 ascii:digit3 ascii:digit4 ascii:digit5 ascii:digit6 ascii:digit7 ascii:digit8 ascii:digit9 ascii:colon ascii:semicolon ascii:lessThan ascii:equalsSign ascii:greaterThan ascii:questionMark ascii:commercialAt ascii:latinCapitalA ascii:latinCapitalB ascii:latinCapitalC ascii:latinCapitalD ascii:latinCapitalE ascii:latinCapitalF ascii:latinCapitalG ascii:latinCapitalH ascii:latinCapitalI ascii:latinCapitalJ ascii:latinCapitalK ascii:latinCapitalL ascii:latinCapitalM ascii:latinCapitalN ascii:latinCapitalO ascii:latinCapitalP ascii:latinCapitalQ ascii:latinCapitalR ascii:latinCapitalS ascii:latinCapitalT ascii:latinCapitalU ascii:latinCapitalV ascii:latinCapitalW ascii:latinCapitalX ascii:latinCapitalY ascii:latinCapitalZ ascii:leftBracket ascii:reverseSolidus ascii:rightBracket ascii:circumflex ascii:lowLine ascii:graveAccent ascii:latinSmalla ascii:latinSmallb ascii:latinSmallc ascii:latinSmalld ascii:latinSmalle ascii:latinSmallf ascii:latinSmallg ascii:latinSmallh ascii:latinSmalli ascii:latinSmallj ascii:latinSmallk ascii:latinSmalll ascii:latinSmallm ascii:latinSmalln ascii:latinSmallo ascii:latinSmallp ascii:latinSmallq ascii:latinSmallr ascii:latinSmalls ascii:latinSmallt ascii:latinSmallu ascii:latinSmallv ascii:latinSmallw ascii:latinSmallx ascii:latinSmally ascii:latinSmallz ascii:leftBrace ascii:verticalLine ascii:rightBrace ascii:tilde ) ] ;
+    rdfs:label "graphic character"@en ;
+    skos:definition "A printing or spacing character of columns 2 through 7, other than delete."@en ;
+    cov:clauseNumber "4.2" , "5.3" .
+
+ascii:DeleteCharacter a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf ascii:Character ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( ascii:delete ) ] ;
+    rdfs:label "delete character"@en ;
+    skos:definition "The character that obliterates an unwanted mark. It is not a control character."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( ascii:ControlCharacter ascii:GraphicCharacter ascii:DeleteCharacter ) ] .
+
+ascii:CommunicationControl a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf ascii:ControlCharacter ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( ascii:soh ascii:stx ascii:etx ascii:eot ascii:enq ascii:ack ascii:dataLinkEscape ascii:negativeAcknowledge ascii:synchronousIdle ascii:endOfTransmissionBlock ) ] ;
+    rdfs:label "communication control"@en ;
+    skos:definition "A control character whose job is to operate a transmission."@en ;
+    cov:clauseNumber "4.1" , "5.1" .
+
+ascii:FormatEffector a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf ascii:Character ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( ascii:backspace ascii:horizontalTab ascii:lineFeed ascii:verticalTab ascii:formFeed ascii:carriageReturn ascii:space ) ] ;
+    rdfs:label "format effector"@en ;
+    skos:definition "A character whose job is to change layout or position. Space is one, and so are the format controls."@en ;
+    cov:clauseNumber "4.1" , "5.1" , "5.3" .
+
+ascii:InformationSeparator a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf ascii:ControlCharacter ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( ascii:fileSeparator ascii:groupSeparator ascii:recordSeparator ascii:unitSeparator ) ] ;
+    rdfs:label "information separator"@en ;
+    skos:definition "One of the four controls that separate data, ordered from file down to unit."@en ;
+    cov:clauseNumber "4.1" , "5.1" , "5.2" .
+
+ascii:InternationalAgreementGraphic a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf ascii:GraphicCharacter ;
+    rdfs:label "international-agreement graphic"@en ;
+    skos:definition "A graphic the code tells parties to clear with each other before international interchange."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:DiacriticalGraphic a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf ascii:GraphicCharacter ;
+    rdfs:label "diacritical graphic"@en ;
+    skos:definition "A graphic the code also names as a diacritical mark. The rules of that use are not in the pinned text."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:ApplicationSubstitute a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith ascii:Character ;
+    rdfs:label "application substitute"@en ;
+    skos:definition "A sign an application may put at a position when the code allows a substitute. It is not a character of the table."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:permittedSubstitute a owl:ObjectProperty ;
+    rdfs:label "permitted substitute"@en ;
+    skos:definition "An application substitute the code allows at a position without changing the standard assignment."@en ;
+    rdfs:domain ascii:CodePosition ;
+    rdfs:range ascii:ApplicationSubstitute ;
+    cov:clauseNumber "4.2" .
+
+ascii:delete a owl:NamedIndividual, ascii:DeleteCharacter ;
+    rdfs:label "DEL"@en ;
+    skos:definition "The delete character at column 7 row 15. It is used to obliterate an unwanted mark, and it is not a control character."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:poundsSterling a owl:NamedIndividual, ascii:ApplicationSubstitute ;
+    rdfs:label "pounds sterling"@en ;
+    skos:definition "A substitute sign an application may place at column 2 row 3 when the number sign is not required."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:nul a owl:NamedIndividual, ascii:ControlCharacter ;
+    rdfs:label "NUL"@en ;
+    skos:definition "The all-zero code, available as time fill or media fill."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:soh a owl:NamedIndividual, ascii:ControlCharacter, ascii:CommunicationControl ;
+    rdfs:label "SOH"@en ;
+    skos:definition "A communication control that opens a heading."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:stx a owl:NamedIndividual, ascii:ControlCharacter, ascii:CommunicationControl ;
+    rdfs:label "STX"@en ;
+    skos:definition "A communication control that opens a text and can close a heading."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:etx a owl:NamedIndividual, ascii:ControlCharacter, ascii:CommunicationControl ;
+    rdfs:label "ETX"@en ;
+    skos:definition "A communication control that closes a text."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:eot a owl:NamedIndividual, ascii:ControlCharacter, ascii:CommunicationControl ;
+    rdfs:label "EOT"@en ;
+    skos:definition "A communication control that closes a transmission."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:enq a owl:NamedIndividual, ascii:ControlCharacter, ascii:CommunicationControl ;
+    rdfs:label "ENQ"@en ;
+    skos:definition "A communication control that asks a remote station for a response."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:ack a owl:NamedIndividual, ascii:ControlCharacter, ascii:CommunicationControl ;
+    rdfs:label "ACK"@en ;
+    skos:definition "A communication control that answers a sender in the affirmative."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:bel a owl:NamedIndividual, ascii:ControlCharacter ;
+    rdfs:label "BEL"@en ;
+    skos:definition "A character that calls for human attention."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:backspace a owl:NamedIndividual, ascii:ControlCharacter, ascii:FormatEffector ;
+    rdfs:label "BS"@en ;
+    skos:definition "A format effector that moves one printing position backward on the same line."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:horizontalTab a owl:NamedIndividual, ascii:ControlCharacter, ascii:FormatEffector ;
+    rdfs:label "HT"@en ;
+    skos:definition "A format effector that moves to the next predetermined position on the line."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:lineFeed a owl:NamedIndividual, ascii:ControlCharacter, ascii:FormatEffector ;
+    rdfs:label "LF"@en ;
+    skos:definition "A format effector that moves to the next line. Sender and recipient may agree to read it as new line instead."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:verticalTab a owl:NamedIndividual, ascii:ControlCharacter, ascii:FormatEffector ;
+    rdfs:label "VT"@en ;
+    skos:definition "A format effector that moves to the next predetermined line."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:formFeed a owl:NamedIndividual, ascii:ControlCharacter, ascii:FormatEffector ;
+    rdfs:label "FF"@en ;
+    skos:definition "A format effector that moves to the first predetermined line of the next form."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:carriageReturn a owl:NamedIndividual, ascii:ControlCharacter, ascii:FormatEffector ;
+    rdfs:label "CR"@en ;
+    skos:definition "A format effector that returns to the first position on the same line."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:shiftOut a owl:NamedIndividual, ascii:ControlCharacter ;
+    rdfs:label "SO"@en ;
+    skos:definition "A control that opens an interpretation outside the standard table, lasting until shift in."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:shiftIn a owl:NamedIndividual, ascii:ControlCharacter ;
+    rdfs:label "SI"@en ;
+    skos:definition "A control that returns interpretation to the standard table."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:dataLinkEscape a owl:NamedIndividual, ascii:ControlCharacter, ascii:CommunicationControl ;
+    rdfs:label "DLE"@en ;
+    skos:definition "A communication control that changes the meaning of a few following characters for data-link controls."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:deviceControl1 a owl:NamedIndividual, ascii:ControlCharacter ;
+    rdfs:label "DC1"@en ;
+    skos:definition "A device control for an ancillary device."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:deviceControl2 a owl:NamedIndividual, ascii:ControlCharacter ;
+    rdfs:label "DC2"@en ;
+    skos:definition "A device control for an ancillary device."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:deviceControl3 a owl:NamedIndividual, ascii:ControlCharacter ;
+    rdfs:label "DC3"@en ;
+    skos:definition "A device control for an ancillary device."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:deviceControl4 a owl:NamedIndividual, ascii:ControlCharacter ;
+    rdfs:label "DC4"@en ;
+    skos:definition "A device control. It is the preferred stop when a single stop is required."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:negativeAcknowledge a owl:NamedIndividual, ascii:ControlCharacter, ascii:CommunicationControl ;
+    rdfs:label "NAK"@en ;
+    skos:definition "A communication control that answers a sender in the negative."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:synchronousIdle a owl:NamedIndividual, ascii:ControlCharacter, ascii:CommunicationControl ;
+    rdfs:label "SYN"@en ;
+    skos:definition "A communication control that holds synchronism when no other character is sent."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:endOfTransmissionBlock a owl:NamedIndividual, ascii:ControlCharacter, ascii:CommunicationControl ;
+    rdfs:label "ETB"@en ;
+    skos:definition "A communication control that ends a block of data."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:cancel a owl:NamedIndividual, ascii:ControlCharacter ;
+    rdfs:label "CAN"@en ;
+    skos:definition "A control marking the data sent with it as disregarded."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:endOfMedium a owl:NamedIndividual, ascii:ControlCharacter ;
+    rdfs:label "EM"@en ;
+    skos:definition "A control marking the end of a medium or of the portion in use. That mark need not sit at the physical end."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:substitute a owl:NamedIndividual, ascii:ControlCharacter ;
+    rdfs:label "SUB"@en ;
+    skos:definition "A character that stands in for one found invalid."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:escape a owl:NamedIndividual, ascii:ControlCharacter ;
+    rdfs:label "ESC"@en ;
+    skos:definition "A control used as a prefix for code extension. The extension method itself is not defined."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:fileSeparator a owl:NamedIndividual, ascii:ControlCharacter, ascii:InformationSeparator ;
+    rdfs:label "FS"@en ;
+    skos:definition "The most inclusive information separator."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:groupSeparator a owl:NamedIndividual, ascii:ControlCharacter, ascii:InformationSeparator ;
+    rdfs:label "GS"@en ;
+    skos:definition "An information separator less inclusive than the file separator and more inclusive than the record separator."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:recordSeparator a owl:NamedIndividual, ascii:ControlCharacter, ascii:InformationSeparator ;
+    rdfs:label "RS"@en ;
+    skos:definition "An information separator less inclusive than the group separator and more inclusive than the unit separator."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:unitSeparator a owl:NamedIndividual, ascii:ControlCharacter, ascii:InformationSeparator ;
+    rdfs:label "US"@en ;
+    skos:definition "The least inclusive information separator."@en ;
+    cov:clauseNumber "4.1" , "5.2" .
+
+ascii:space a owl:NamedIndividual, ascii:GraphicCharacter, ascii:FormatEffector ;
+    rdfs:label "Space"@en ;
+    skos:definition "A graphic that separates words and advances one position. It is also a format effector."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:exclamation a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Exclamation Point"@en ;
+    skos:definition "The exclamation-point graphic."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:quotation a owl:NamedIndividual, ascii:GraphicCharacter, ascii:DiacriticalGraphic ;
+    rdfs:label "Quotation Mark"@en ;
+    skos:definition "The quotation-mark graphic. A diacritical use is named and not specified in this text."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:numberSign a owl:NamedIndividual, ascii:GraphicCharacter, ascii:InternationalAgreementGraphic ;
+    rdfs:label "Number Sign"@en ;
+    skos:definition "The number-sign graphic. Parties agree before international interchange, and a pounds-sterling substitute is allowed when this sign is not required."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:dollarSign a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Dollar Sign"@en ;
+    skos:definition "The dollar-sign graphic."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:percentSign a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Percent"@en ;
+    skos:definition "The percent graphic."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:ampersand a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Ampersand"@en ;
+    skos:definition "The ampersand graphic."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:apostrophe a owl:NamedIndividual, ascii:GraphicCharacter, ascii:DiacriticalGraphic ;
+    rdfs:label "Apostrophe"@en ;
+    skos:definition "The apostrophe graphic. A diacritical use is named and not specified in this text."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:leftParenthesis a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Opening Parenthesis"@en ;
+    skos:definition "The opening-parenthesis graphic."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:rightParenthesis a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Closing Parenthesis"@en ;
+    skos:definition "The closing-parenthesis graphic."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:asterisk a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Asterisk"@en ;
+    skos:definition "The asterisk graphic."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:plusSign a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Plus"@en ;
+    skos:definition "The plus graphic."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:comma a owl:NamedIndividual, ascii:GraphicCharacter, ascii:DiacriticalGraphic ;
+    rdfs:label "Comma"@en ;
+    skos:definition "The comma graphic. A diacritical use is named and not specified in this text."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:hyphen a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Hyphen"@en ;
+    skos:definition "The hyphen graphic."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:fullStop a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Period"@en ;
+    skos:definition "The period graphic."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:solidus a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Slant"@en ;
+    skos:definition "The slant graphic."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:digit0 a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Digit 0"@en ;
+    skos:definition "The digit 0."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:digit1 a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Digit 1"@en ;
+    skos:definition "The digit 1."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:digit2 a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Digit 2"@en ;
+    skos:definition "The digit 2."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:digit3 a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Digit 3"@en ;
+    skos:definition "The digit 3."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:digit4 a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Digit 4"@en ;
+    skos:definition "The digit 4."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:digit5 a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Digit 5"@en ;
+    skos:definition "The digit 5."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:digit6 a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Digit 6"@en ;
+    skos:definition "The digit 6."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:digit7 a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Digit 7"@en ;
+    skos:definition "The digit 7."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:digit8 a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Digit 8"@en ;
+    skos:definition "The digit 8."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:digit9 a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Digit 9"@en ;
+    skos:definition "The digit 9."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:colon a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Colon"@en ;
+    skos:definition "The colon graphic."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:semicolon a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Semicolon"@en ;
+    skos:definition "The semicolon graphic."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:lessThan a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Less Than"@en ;
+    skos:definition "The less-than graphic."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:equalsSign a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Equals"@en ;
+    skos:definition "The equals graphic."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:greaterThan a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Greater Than"@en ;
+    skos:definition "The greater-than graphic."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:questionMark a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Question Mark"@en ;
+    skos:definition "The question-mark graphic."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:commercialAt a owl:NamedIndividual, ascii:GraphicCharacter, ascii:InternationalAgreementGraphic ;
+    rdfs:label "Commercial At"@en ;
+    skos:definition "The commercial-at graphic. Parties agree before international interchange."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalA a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital A"@en ;
+    skos:definition "The Latin capital letter A."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalB a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital B"@en ;
+    skos:definition "The Latin capital letter B."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalC a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital C"@en ;
+    skos:definition "The Latin capital letter C."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalD a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital D"@en ;
+    skos:definition "The Latin capital letter D."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalE a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital E"@en ;
+    skos:definition "The Latin capital letter E."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalF a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital F"@en ;
+    skos:definition "The Latin capital letter F."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalG a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital G"@en ;
+    skos:definition "The Latin capital letter G."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalH a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital H"@en ;
+    skos:definition "The Latin capital letter H."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalI a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital I"@en ;
+    skos:definition "The Latin capital letter I."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalJ a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital J"@en ;
+    skos:definition "The Latin capital letter J."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalK a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital K"@en ;
+    skos:definition "The Latin capital letter K."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalL a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital L"@en ;
+    skos:definition "The Latin capital letter L."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalM a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital M"@en ;
+    skos:definition "The Latin capital letter M."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalN a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital N"@en ;
+    skos:definition "The Latin capital letter N."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalO a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital O"@en ;
+    skos:definition "The Latin capital letter O."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalP a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital P"@en ;
+    skos:definition "The Latin capital letter P."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalQ a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital Q"@en ;
+    skos:definition "The Latin capital letter Q."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalR a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital R"@en ;
+    skos:definition "The Latin capital letter R."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalS a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital S"@en ;
+    skos:definition "The Latin capital letter S."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalT a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital T"@en ;
+    skos:definition "The Latin capital letter T."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalU a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital U"@en ;
+    skos:definition "The Latin capital letter U."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalV a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital V"@en ;
+    skos:definition "The Latin capital letter V."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalW a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital W"@en ;
+    skos:definition "The Latin capital letter W."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalX a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital X"@en ;
+    skos:definition "The Latin capital letter X."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalY a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital Y"@en ;
+    skos:definition "The Latin capital letter Y."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinCapitalZ a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Capital Z"@en ;
+    skos:definition "The Latin capital letter Z."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:leftBracket a owl:NamedIndividual, ascii:GraphicCharacter, ascii:InternationalAgreementGraphic ;
+    rdfs:label "Opening Bracket"@en ;
+    skos:definition "The opening-bracket graphic. Parties agree before international interchange."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:reverseSolidus a owl:NamedIndividual, ascii:GraphicCharacter, ascii:InternationalAgreementGraphic ;
+    rdfs:label "Reverse Slant"@en ;
+    skos:definition "The reverse-slant graphic. Parties agree before international interchange."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:rightBracket a owl:NamedIndividual, ascii:GraphicCharacter, ascii:InternationalAgreementGraphic ;
+    rdfs:label "Closing Bracket"@en ;
+    skos:definition "The closing-bracket graphic. Parties agree before international interchange."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:circumflex a owl:NamedIndividual, ascii:GraphicCharacter, ascii:InternationalAgreementGraphic, ascii:DiacriticalGraphic ;
+    rdfs:label "Circumflex"@en ;
+    skos:definition "The circumflex graphic. Parties agree before international interchange. A diacritical use is named and not specified in this text."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:lowLine a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Underline"@en ;
+    skos:definition "The underline graphic."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:graveAccent a owl:NamedIndividual, ascii:GraphicCharacter, ascii:InternationalAgreementGraphic, ascii:DiacriticalGraphic ;
+    rdfs:label "Grave Accent"@en ;
+    skos:definition "The grave-accent graphic. Parties agree before international interchange. A diacritical use is named and not specified in this text."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmalla a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small a"@en ;
+    skos:definition "The Latin small letter a."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmallb a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small b"@en ;
+    skos:definition "The Latin small letter b."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmallc a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small c"@en ;
+    skos:definition "The Latin small letter c."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmalld a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small d"@en ;
+    skos:definition "The Latin small letter d."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmalle a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small e"@en ;
+    skos:definition "The Latin small letter e."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmallf a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small f"@en ;
+    skos:definition "The Latin small letter f."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmallg a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small g"@en ;
+    skos:definition "The Latin small letter g."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmallh a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small h"@en ;
+    skos:definition "The Latin small letter h."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmalli a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small i"@en ;
+    skos:definition "The Latin small letter i."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmallj a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small j"@en ;
+    skos:definition "The Latin small letter j."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmallk a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small k"@en ;
+    skos:definition "The Latin small letter k."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmalll a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small l"@en ;
+    skos:definition "The Latin small letter l."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmallm a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small m"@en ;
+    skos:definition "The Latin small letter m."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmalln a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small n"@en ;
+    skos:definition "The Latin small letter n."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmallo a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small o"@en ;
+    skos:definition "The Latin small letter o."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmallp a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small p"@en ;
+    skos:definition "The Latin small letter p."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmallq a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small q"@en ;
+    skos:definition "The Latin small letter q."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmallr a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small r"@en ;
+    skos:definition "The Latin small letter r."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmalls a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small s"@en ;
+    skos:definition "The Latin small letter s."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmallt a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small t"@en ;
+    skos:definition "The Latin small letter t."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmallu a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small u"@en ;
+    skos:definition "The Latin small letter u."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmallv a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small v"@en ;
+    skos:definition "The Latin small letter v."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmallw a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small w"@en ;
+    skos:definition "The Latin small letter w."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmallx a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small x"@en ;
+    skos:definition "The Latin small letter x."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmally a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small y"@en ;
+    skos:definition "The Latin small letter y."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:latinSmallz a owl:NamedIndividual, ascii:GraphicCharacter ;
+    rdfs:label "Latin Small z"@en ;
+    skos:definition "The Latin small letter z."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:leftBrace a owl:NamedIndividual, ascii:GraphicCharacter, ascii:InternationalAgreementGraphic ;
+    rdfs:label "Opening Brace"@en ;
+    skos:definition "The opening-brace graphic. Parties agree before international interchange."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:verticalLine a owl:NamedIndividual, ascii:GraphicCharacter, ascii:InternationalAgreementGraphic ;
+    rdfs:label "Vertical Line"@en ;
+    skos:definition "The vertical-line graphic. Parties agree before international interchange."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:rightBrace a owl:NamedIndividual, ascii:GraphicCharacter, ascii:InternationalAgreementGraphic ;
+    rdfs:label "Closing Brace"@en ;
+    skos:definition "The closing-brace graphic. Parties agree before international interchange."@en ;
+    cov:clauseNumber "4.2" .
+
+ascii:tilde a owl:NamedIndividual, ascii:GraphicCharacter, ascii:InternationalAgreementGraphic, ascii:DiacriticalGraphic ;
+    rdfs:label "Tilde"@en ;
+    skos:definition "The tilde graphic. Parties agree before international interchange. A diacritical use is named and not specified in this text."@en ;
+    cov:clauseNumber "4.2" .

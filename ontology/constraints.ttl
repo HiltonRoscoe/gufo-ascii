@@ -1,0 +1,136 @@
+@prefix ascii: <https://hiltonroscoe.com/ns/gufo/ascii#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#constraints> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ascii#> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:label "gUFO-ASCII constraints"@en ;
+    rdfs:comment """
+        Modeled edition: RFC 20, 16 October 1969, copying the USAS X3.4-1968 code table.
+        The spine imports http://purl.org/nemo/gufo# and
+        https://hiltonroscoe.com/ns/gufo/markup# and no other ontology.
+        Those two imports are not reference-table rows.
+
+        USAS X3.4-1968. The RFC copies that table. No ontology models that edition.
+        T4 citation: markup:ReferencedPublication. No class of that document is
+        declared in this namespace. The code classes belong here because the RFC
+        states that table.
+
+        ANSI X3.4, undated. The family track identifier. It names neither the
+        1968 edition nor the 1986 edition. T4 citation. Not an import.
+
+        ANSI X3.4-1986. A later national edition named by the family, not the
+        edition this RFC copies. The bare name ASCII ordinarily meaning the
+        latest issue does not make the 1986 axioms hold, and the edition strings
+        do not match. T4 citation. Not an import. Not a subclass.
+
+        ECMA-6, the ISO 7-bit set. A different standard grouped in the family.
+        T4 citation. Not an import. No ECMA class is declared here.
+
+        The RFC info page is the same document as the modeled edition.
+        The appendixes named in the notes are not in the pinned text. T4 citation.
+        Their rules are not axioms. Grove, XDM, functions, serialization, XML,
+        SGML, and Unicode are not incorporated.
+    """@en .
+
+ascii:ShiftedSpan a owl:Class, gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ascii:openedBy ; owl:hasValue ascii:shiftOut ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ascii:closedBy ; owl:hasValue ascii:shiftIn ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ascii:interpretedUnder ; owl:allValuesFrom ascii:OutsideStandardInterpretation ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ascii:interpretedUnder ; owl:someValuesFrom ascii:OutsideStandardInterpretation ] ;
+    rdfs:label "shifted span"@en ;
+    skos:definition "A situation that opens at shift out and closes at shift in, and whose characters are read outside the standard table."@en ;
+    cov:clauseNumber "5.2" .
+
+ascii:openedBy a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "opened by"@en ;
+    skos:definition "The control that opens a shifted span."@en ;
+    rdfs:domain ascii:ShiftedSpan ;
+    rdfs:range ascii:ControlCharacter ;
+    cov:clauseNumber "5.2" .
+
+ascii:closedBy a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "closed by"@en ;
+    skos:definition "The control that closes a shifted span."@en ;
+    rdfs:domain ascii:ShiftedSpan ;
+    rdfs:range ascii:ControlCharacter ;
+    cov:clauseNumber "5.2" .
+
+ascii:interpretedUnder a owl:ObjectProperty ;
+    rdfs:label "interpreted under"@en ;
+    skos:definition "The reading that applies to the characters of a span."@en ;
+    rdfs:domain ascii:ShiftedSpan ;
+    rdfs:range gufo:Situation ;
+    cov:clauseNumber "5.2" .
+
+ascii:OutsideStandardInterpretation a owl:Class, gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    owl:disjointWith ascii:StandardTableInterpretation ;
+    rdfs:label "outside-standard interpretation"@en ;
+    skos:definition "A reading of code combinations that is outside the standard table."@en ;
+    cov:clauseNumber "5.2" .
+
+ascii:StandardTableInterpretation a owl:Class, gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "standard-table interpretation"@en ;
+    skos:definition "A reading of code combinations by the standard table."@en ;
+    cov:clauseNumber "5.2" .
+
+ascii:moreInclusiveThan a owl:ObjectProperty, owl:AsymmetricProperty ;
+    rdfs:label "more inclusive than"@en ;
+    skos:definition "The required order of the information separators: file, then group, then record, then unit."@en ;
+    rdfs:domain ascii:InformationSeparator ;
+    rdfs:range ascii:InformationSeparator ;
+    cov:clauseNumber "5.2" .
+
+ascii:OutOfScopeTopic a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith ascii:CodePosition ;
+    rdfs:label "out-of-scope topic"@en ;
+    skos:definition "A topic the coded set leaves undefined."@en ;
+    cov:clauseNumber "6.1" .
+
+ascii:doesNotDefine a owl:ObjectProperty ;
+    rdfs:label "does not define"@en ;
+    skos:definition "Relates the coded set to a topic it leaves undefined."@en ;
+    rdfs:domain ascii:CodedCharacterSet ;
+    rdfs:range ascii:OutOfScopeTopic ;
+    cov:clauseNumber "6.1" .
+
+ascii:Deviation a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith ascii:CodePosition ;
+    rdfs:label "deviation"@en ;
+    skos:definition "A departure from the coded set. It is not a position of the set."@en ;
+    cov:clauseNumber "6.2" .
+
+ascii:ApplicationStyling a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith ascii:Character ;
+    rdfs:label "application styling"@en ;
+    skos:definition "A display styling an application may add. It is not a character of the code, and the code does not prescribe it."@en ;
+    cov:clauseNumber "6.4" .
+
+ascii:NewLineAgreement a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:Relator ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ascii:appliesToCharacter ; owl:hasValue ascii:lineFeed ] ;
+    rdfs:label "new-line agreement"@en ;
+    skos:definition "A relationship in which sender and recipient agree to read line feed as a move to the first position of the next line."@en ;
+    rdfs:comment "The agreement is optional. Line feed remains a move to the next line when the parties have not agreed."@en ;
+    cov:clauseNumber "5.2" .
+
+ascii:appliesToCharacter a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "applies to character"@en ;
+    skos:definition "The character a new-line agreement rereads."@en ;
+    rdfs:domain ascii:NewLineAgreement ;
+    rdfs:range ascii:Character ;
+    cov:clauseNumber "5.2" .

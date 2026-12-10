@@ -1,0 +1,11 @@
+{
+  "title": "ASCII",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "language": "language.ttl",
+    "code": "code.ttl",
+    "characters": "characters.ttl",
+    "constraints": "constraints.ttl",
+    "references": "references.ttl"
+  }
+}

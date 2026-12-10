@@ -1,0 +1,2211 @@
+@prefix ascii: <https://hiltonroscoe.com/ns/gufo/ascii#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#code> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ascii#> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:label "gUFO-ASCII code positions"@en ;
+    rdfs:comment """
+        Modeled edition: RFC 20, 16 October 1969, copying the USAS X3.4-1968 code table.
+        The spine imports http://purl.org/nemo/gufo# and
+        https://hiltonroscoe.com/ns/gufo/markup# and no other ontology.
+        Those two imports are not reference-table rows.
+
+        USAS X3.4-1968. The RFC copies that table. No ontology models that edition.
+        T4 citation: markup:ReferencedPublication. No class of that document is
+        declared in this namespace. The code classes belong here because the RFC
+        states that table.
+
+        ANSI X3.4, undated. The family track identifier. It names neither the
+        1968 edition nor the 1986 edition. T4 citation. Not an import.
+
+        ANSI X3.4-1986. A later national edition named by the family, not the
+        edition this RFC copies. The bare name ASCII ordinarily meaning the
+        latest issue does not make the 1986 axioms hold, and the edition strings
+        do not match. T4 citation. Not an import. Not a subclass.
+
+        ECMA-6, the ISO 7-bit set. A different standard grouped in the family.
+        T4 citation. Not an import. No ECMA class is declared here.
+
+        The RFC info page is the same document as the modeled edition.
+        The appendixes named in the notes are not in the pinned text. T4 citation.
+        Their rules are not axioms. Grove, XDM, functions, serialization, XML,
+        SGML, and Unicode are not incorporated.
+    """@en .
+
+ascii:ColumnNumber a rdfs:Datatype ;
+    owl:equivalentClass [
+        a rdfs:Datatype ;
+        owl:onDatatype xsd:integer ;
+        owl:withRestrictions ( [ xsd:minInclusive "0"^^xsd:integer ] [ xsd:maxInclusive "7"^^xsd:integer ] )
+    ] .
+
+ascii:RowNumber a rdfs:Datatype ;
+    owl:equivalentClass [
+        a rdfs:Datatype ;
+        owl:onDatatype xsd:integer ;
+        owl:withRestrictions ( [ xsd:minInclusive "0"^^xsd:integer ] [ xsd:maxInclusive "15"^^xsd:integer ] )
+    ] .
+
+ascii:SevenBitValue a rdfs:Datatype ;
+    owl:equivalentClass [
+        a rdfs:Datatype ;
+        owl:onDatatype xsd:integer ;
+        owl:withRestrictions ( [ xsd:minInclusive "0"^^xsd:integer ] [ xsd:maxInclusive "127"^^xsd:integer ] )
+    ] .
+
+ascii:BitDigit a rdfs:Datatype ;
+    owl:equivalentClass [
+        a rdfs:Datatype ;
+        owl:onDatatype xsd:integer ;
+        owl:withRestrictions ( [ xsd:minInclusive "0"^^xsd:integer ] [ xsd:maxInclusive "1"^^xsd:integer ] )
+    ] .
+
+ascii:CodePosition a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "code position"@en ;
+    skos:definition "One of the 128 positions of the seven-bit code, named by a column from b7 b6 b5 and a row from b4 b3 b2 b1."@en ;
+    cov:clauseNumber "2" , "3" .
+
+ascii:column a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "column"@en ;
+    skos:definition "The column of a code position. It is the number formed by b7, b6, and b5, with b7 the high-order bit."@en ;
+    rdfs:domain ascii:CodePosition ;
+    rdfs:range ascii:ColumnNumber ;
+    cov:clauseNumber "2" , "3" .
+
+ascii:row a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "row"@en ;
+    skos:definition "The row of a code position. It is the number formed by b4, b3, b2, and b1, with b1 the low-order bit."@en ;
+    rdfs:domain ascii:CodePosition ;
+    rdfs:range ascii:RowNumber ;
+    cov:clauseNumber "2" , "3" .
+
+ascii:codeValue a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "code value"@en ;
+    skos:definition "The integer from 0 through 127 formed by b7 down to b1."@en ;
+    rdfs:domain ascii:CodePosition ;
+    rdfs:range ascii:SevenBitValue ;
+    cov:clauseNumber "2" , "3" , "6.3" .
+
+ascii:assignedCharacter a owl:ObjectProperty, owl:FunctionalProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "assigned character"@en ;
+    skos:definition "The one character the code table assigns to a position."@en ;
+    rdfs:domain ascii:CodePosition ;
+    rdfs:range ascii:Character ;
+    cov:clauseNumber "2" .
+
+ascii:immediatelyPrecedes a owl:ObjectProperty, owl:FunctionalProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "immediately precedes"@en ;
+    skos:definition "The next code position in binary order."@en ;
+    rdfs:domain ascii:CodePosition ;
+    rdfs:range ascii:CodePosition ;
+    rdfs:subPropertyOf ascii:collatesBefore ;
+    cov:clauseNumber "6.3" .
+
+ascii:collatesBefore a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "collates before"@en ;
+    skos:definition "The collation order of two characters when order follows their binary values. The earlier value sorts first."@en ;
+    rdfs:domain ascii:CodePosition ;
+    rdfs:range ascii:CodePosition ;
+    cov:clauseNumber "6.3" .
+
+ascii:b7 a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "b7"@en ;
+    skos:definition "The high-order bit of the seven-bit code."@en ;
+    rdfs:domain ascii:CodePosition ;
+    rdfs:range ascii:BitDigit ;
+    cov:clauseNumber "3" .
+ascii:b6 a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "b6"@en ;
+    skos:definition "The middle bit of the column."@en ;
+    rdfs:domain ascii:CodePosition ;
+    rdfs:range ascii:BitDigit ;
+    cov:clauseNumber "3" .
+ascii:b5 a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "b5"@en ;
+    skos:definition "The low-order bit of the column."@en ;
+    rdfs:domain ascii:CodePosition ;
+    rdfs:range ascii:BitDigit ;
+    cov:clauseNumber "3" .
+ascii:b4 a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "b4"@en ;
+    skos:definition "The high-order bit of the row."@en ;
+    rdfs:domain ascii:CodePosition ;
+    rdfs:range ascii:BitDigit ;
+    cov:clauseNumber "3" .
+ascii:b3 a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "b3"@en ;
+    skos:definition "A row bit between b4 and b2."@en ;
+    rdfs:domain ascii:CodePosition ;
+    rdfs:range ascii:BitDigit ;
+    cov:clauseNumber "3" .
+ascii:b2 a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "b2"@en ;
+    skos:definition "A row bit between b3 and b1."@en ;
+    rdfs:domain ascii:CodePosition ;
+    rdfs:range ascii:BitDigit ;
+    cov:clauseNumber "3" .
+ascii:b1 a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "b1"@en ;
+    skos:definition "The low-order bit of the seven-bit code."@en ;
+    rdfs:domain ascii:CodePosition ;
+    rdfs:range ascii:BitDigit ;
+    cov:clauseNumber "3" .
+
+ascii:p0-0 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "0/0"@en ;
+    ascii:column 0 ;
+    ascii:row 0 ;
+    ascii:codeValue 0 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:nul ;
+    ascii:immediatelyPrecedes ascii:p0-1 ;
+    cov:clauseNumber "2" .
+
+ascii:p0-1 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "0/1"@en ;
+    ascii:column 0 ;
+    ascii:row 1 ;
+    ascii:codeValue 1 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:soh ;
+    ascii:immediatelyPrecedes ascii:p0-2 ;
+    cov:clauseNumber "2" .
+
+ascii:p0-2 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "0/2"@en ;
+    ascii:column 0 ;
+    ascii:row 2 ;
+    ascii:codeValue 2 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:stx ;
+    ascii:immediatelyPrecedes ascii:p0-3 ;
+    cov:clauseNumber "2" .
+
+ascii:p0-3 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "0/3"@en ;
+    ascii:column 0 ;
+    ascii:row 3 ;
+    ascii:codeValue 3 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:etx ;
+    ascii:immediatelyPrecedes ascii:p0-4 ;
+    cov:clauseNumber "2" .
+
+ascii:p0-4 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "0/4"@en ;
+    ascii:column 0 ;
+    ascii:row 4 ;
+    ascii:codeValue 4 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:eot ;
+    ascii:immediatelyPrecedes ascii:p0-5 ;
+    cov:clauseNumber "2" .
+
+ascii:p0-5 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "0/5"@en ;
+    ascii:column 0 ;
+    ascii:row 5 ;
+    ascii:codeValue 5 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:enq ;
+    ascii:immediatelyPrecedes ascii:p0-6 ;
+    cov:clauseNumber "2" .
+
+ascii:p0-6 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "0/6"@en ;
+    ascii:column 0 ;
+    ascii:row 6 ;
+    ascii:codeValue 6 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:ack ;
+    ascii:immediatelyPrecedes ascii:p0-7 ;
+    cov:clauseNumber "2" .
+
+ascii:p0-7 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "0/7"@en ;
+    ascii:column 0 ;
+    ascii:row 7 ;
+    ascii:codeValue 7 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:bel ;
+    ascii:immediatelyPrecedes ascii:p0-8 ;
+    cov:clauseNumber "2" .
+
+ascii:p0-8 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "0/8"@en ;
+    ascii:column 0 ;
+    ascii:row 8 ;
+    ascii:codeValue 8 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:backspace ;
+    ascii:immediatelyPrecedes ascii:p0-9 ;
+    cov:clauseNumber "2" .
+
+ascii:p0-9 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "0/9"@en ;
+    ascii:column 0 ;
+    ascii:row 9 ;
+    ascii:codeValue 9 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:horizontalTab ;
+    ascii:immediatelyPrecedes ascii:p0-10 ;
+    cov:clauseNumber "2" .
+
+ascii:p0-10 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "0/10"@en ;
+    ascii:column 0 ;
+    ascii:row 10 ;
+    ascii:codeValue 10 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:lineFeed ;
+    ascii:immediatelyPrecedes ascii:p0-11 ;
+    cov:clauseNumber "2" .
+
+ascii:p0-11 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "0/11"@en ;
+    ascii:column 0 ;
+    ascii:row 11 ;
+    ascii:codeValue 11 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:verticalTab ;
+    ascii:immediatelyPrecedes ascii:p0-12 ;
+    cov:clauseNumber "2" .
+
+ascii:p0-12 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "0/12"@en ;
+    ascii:column 0 ;
+    ascii:row 12 ;
+    ascii:codeValue 12 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:formFeed ;
+    ascii:immediatelyPrecedes ascii:p0-13 ;
+    cov:clauseNumber "2" .
+
+ascii:p0-13 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "0/13"@en ;
+    ascii:column 0 ;
+    ascii:row 13 ;
+    ascii:codeValue 13 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:carriageReturn ;
+    ascii:immediatelyPrecedes ascii:p0-14 ;
+    cov:clauseNumber "2" .
+
+ascii:p0-14 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "0/14"@en ;
+    ascii:column 0 ;
+    ascii:row 14 ;
+    ascii:codeValue 14 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:shiftOut ;
+    ascii:immediatelyPrecedes ascii:p0-15 ;
+    cov:clauseNumber "2" .
+
+ascii:p0-15 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "0/15"@en ;
+    ascii:column 0 ;
+    ascii:row 15 ;
+    ascii:codeValue 15 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:shiftIn ;
+    ascii:immediatelyPrecedes ascii:p1-0 ;
+    cov:clauseNumber "2" .
+
+ascii:p1-0 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "1/0"@en ;
+    ascii:column 1 ;
+    ascii:row 0 ;
+    ascii:codeValue 16 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:dataLinkEscape ;
+    ascii:immediatelyPrecedes ascii:p1-1 ;
+    cov:clauseNumber "2" .
+
+ascii:p1-1 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "1/1"@en ;
+    ascii:column 1 ;
+    ascii:row 1 ;
+    ascii:codeValue 17 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:deviceControl1 ;
+    ascii:immediatelyPrecedes ascii:p1-2 ;
+    cov:clauseNumber "2" .
+
+ascii:p1-2 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "1/2"@en ;
+    ascii:column 1 ;
+    ascii:row 2 ;
+    ascii:codeValue 18 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:deviceControl2 ;
+    ascii:immediatelyPrecedes ascii:p1-3 ;
+    cov:clauseNumber "2" .
+
+ascii:p1-3 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "1/3"@en ;
+    ascii:column 1 ;
+    ascii:row 3 ;
+    ascii:codeValue 19 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:deviceControl3 ;
+    ascii:immediatelyPrecedes ascii:p1-4 ;
+    cov:clauseNumber "2" .
+
+ascii:p1-4 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "1/4"@en ;
+    ascii:column 1 ;
+    ascii:row 4 ;
+    ascii:codeValue 20 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:deviceControl4 ;
+    ascii:immediatelyPrecedes ascii:p1-5 ;
+    cov:clauseNumber "2" .
+
+ascii:p1-5 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "1/5"@en ;
+    ascii:column 1 ;
+    ascii:row 5 ;
+    ascii:codeValue 21 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:negativeAcknowledge ;
+    ascii:immediatelyPrecedes ascii:p1-6 ;
+    cov:clauseNumber "2" .
+
+ascii:p1-6 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "1/6"@en ;
+    ascii:column 1 ;
+    ascii:row 6 ;
+    ascii:codeValue 22 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:synchronousIdle ;
+    ascii:immediatelyPrecedes ascii:p1-7 ;
+    cov:clauseNumber "2" .
+
+ascii:p1-7 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "1/7"@en ;
+    ascii:column 1 ;
+    ascii:row 7 ;
+    ascii:codeValue 23 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:endOfTransmissionBlock ;
+    ascii:immediatelyPrecedes ascii:p1-8 ;
+    cov:clauseNumber "2" .
+
+ascii:p1-8 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "1/8"@en ;
+    ascii:column 1 ;
+    ascii:row 8 ;
+    ascii:codeValue 24 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:cancel ;
+    ascii:immediatelyPrecedes ascii:p1-9 ;
+    cov:clauseNumber "2" .
+
+ascii:p1-9 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "1/9"@en ;
+    ascii:column 1 ;
+    ascii:row 9 ;
+    ascii:codeValue 25 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:endOfMedium ;
+    ascii:immediatelyPrecedes ascii:p1-10 ;
+    cov:clauseNumber "2" .
+
+ascii:p1-10 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "1/10"@en ;
+    ascii:column 1 ;
+    ascii:row 10 ;
+    ascii:codeValue 26 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:substitute ;
+    ascii:immediatelyPrecedes ascii:p1-11 ;
+    cov:clauseNumber "2" .
+
+ascii:p1-11 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "1/11"@en ;
+    ascii:column 1 ;
+    ascii:row 11 ;
+    ascii:codeValue 27 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:escape ;
+    ascii:immediatelyPrecedes ascii:p1-12 ;
+    cov:clauseNumber "2" .
+
+ascii:p1-12 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "1/12"@en ;
+    ascii:column 1 ;
+    ascii:row 12 ;
+    ascii:codeValue 28 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:fileSeparator ;
+    ascii:immediatelyPrecedes ascii:p1-13 ;
+    cov:clauseNumber "2" .
+
+ascii:p1-13 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "1/13"@en ;
+    ascii:column 1 ;
+    ascii:row 13 ;
+    ascii:codeValue 29 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:groupSeparator ;
+    ascii:immediatelyPrecedes ascii:p1-14 ;
+    cov:clauseNumber "2" .
+
+ascii:p1-14 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "1/14"@en ;
+    ascii:column 1 ;
+    ascii:row 14 ;
+    ascii:codeValue 30 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:recordSeparator ;
+    ascii:immediatelyPrecedes ascii:p1-15 ;
+    cov:clauseNumber "2" .
+
+ascii:p1-15 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "1/15"@en ;
+    ascii:column 1 ;
+    ascii:row 15 ;
+    ascii:codeValue 31 ;
+    ascii:b7 0 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:unitSeparator ;
+    ascii:immediatelyPrecedes ascii:p2-0 ;
+    cov:clauseNumber "2" .
+
+ascii:p2-0 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "2/0"@en ;
+    ascii:column 2 ;
+    ascii:row 0 ;
+    ascii:codeValue 32 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:space ;
+    ascii:immediatelyPrecedes ascii:p2-1 ;
+    cov:clauseNumber "2" .
+
+ascii:p2-1 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "2/1"@en ;
+    ascii:column 2 ;
+    ascii:row 1 ;
+    ascii:codeValue 33 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:exclamation ;
+    ascii:immediatelyPrecedes ascii:p2-2 ;
+    cov:clauseNumber "2" .
+
+ascii:p2-2 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "2/2"@en ;
+    ascii:column 2 ;
+    ascii:row 2 ;
+    ascii:codeValue 34 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:quotation ;
+    ascii:immediatelyPrecedes ascii:p2-3 ;
+    cov:clauseNumber "2" .
+
+ascii:p2-3 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "2/3"@en ;
+    ascii:column 2 ;
+    ascii:row 3 ;
+    ascii:codeValue 35 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:numberSign ;
+    ascii:immediatelyPrecedes ascii:p2-4 ;
+    cov:clauseNumber "2" .
+
+ascii:p2-4 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "2/4"@en ;
+    ascii:column 2 ;
+    ascii:row 4 ;
+    ascii:codeValue 36 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:dollarSign ;
+    ascii:immediatelyPrecedes ascii:p2-5 ;
+    cov:clauseNumber "2" .
+
+ascii:p2-5 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "2/5"@en ;
+    ascii:column 2 ;
+    ascii:row 5 ;
+    ascii:codeValue 37 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:percentSign ;
+    ascii:immediatelyPrecedes ascii:p2-6 ;
+    cov:clauseNumber "2" .
+
+ascii:p2-6 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "2/6"@en ;
+    ascii:column 2 ;
+    ascii:row 6 ;
+    ascii:codeValue 38 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:ampersand ;
+    ascii:immediatelyPrecedes ascii:p2-7 ;
+    cov:clauseNumber "2" .
+
+ascii:p2-7 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "2/7"@en ;
+    ascii:column 2 ;
+    ascii:row 7 ;
+    ascii:codeValue 39 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:apostrophe ;
+    ascii:immediatelyPrecedes ascii:p2-8 ;
+    cov:clauseNumber "2" .
+
+ascii:p2-8 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "2/8"@en ;
+    ascii:column 2 ;
+    ascii:row 8 ;
+    ascii:codeValue 40 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:leftParenthesis ;
+    ascii:immediatelyPrecedes ascii:p2-9 ;
+    cov:clauseNumber "2" .
+
+ascii:p2-9 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "2/9"@en ;
+    ascii:column 2 ;
+    ascii:row 9 ;
+    ascii:codeValue 41 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:rightParenthesis ;
+    ascii:immediatelyPrecedes ascii:p2-10 ;
+    cov:clauseNumber "2" .
+
+ascii:p2-10 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "2/10"@en ;
+    ascii:column 2 ;
+    ascii:row 10 ;
+    ascii:codeValue 42 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:asterisk ;
+    ascii:immediatelyPrecedes ascii:p2-11 ;
+    cov:clauseNumber "2" .
+
+ascii:p2-11 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "2/11"@en ;
+    ascii:column 2 ;
+    ascii:row 11 ;
+    ascii:codeValue 43 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:plusSign ;
+    ascii:immediatelyPrecedes ascii:p2-12 ;
+    cov:clauseNumber "2" .
+
+ascii:p2-12 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "2/12"@en ;
+    ascii:column 2 ;
+    ascii:row 12 ;
+    ascii:codeValue 44 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:comma ;
+    ascii:immediatelyPrecedes ascii:p2-13 ;
+    cov:clauseNumber "2" .
+
+ascii:p2-13 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "2/13"@en ;
+    ascii:column 2 ;
+    ascii:row 13 ;
+    ascii:codeValue 45 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:hyphen ;
+    ascii:immediatelyPrecedes ascii:p2-14 ;
+    cov:clauseNumber "2" .
+
+ascii:p2-14 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "2/14"@en ;
+    ascii:column 2 ;
+    ascii:row 14 ;
+    ascii:codeValue 46 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:fullStop ;
+    ascii:immediatelyPrecedes ascii:p2-15 ;
+    cov:clauseNumber "2" .
+
+ascii:p2-15 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "2/15"@en ;
+    ascii:column 2 ;
+    ascii:row 15 ;
+    ascii:codeValue 47 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:solidus ;
+    ascii:immediatelyPrecedes ascii:p3-0 ;
+    cov:clauseNumber "2" .
+
+ascii:p3-0 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "3/0"@en ;
+    ascii:column 3 ;
+    ascii:row 0 ;
+    ascii:codeValue 48 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:digit0 ;
+    ascii:immediatelyPrecedes ascii:p3-1 ;
+    cov:clauseNumber "2" .
+
+ascii:p3-1 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "3/1"@en ;
+    ascii:column 3 ;
+    ascii:row 1 ;
+    ascii:codeValue 49 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:digit1 ;
+    ascii:immediatelyPrecedes ascii:p3-2 ;
+    cov:clauseNumber "2" .
+
+ascii:p3-2 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "3/2"@en ;
+    ascii:column 3 ;
+    ascii:row 2 ;
+    ascii:codeValue 50 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:digit2 ;
+    ascii:immediatelyPrecedes ascii:p3-3 ;
+    cov:clauseNumber "2" .
+
+ascii:p3-3 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "3/3"@en ;
+    ascii:column 3 ;
+    ascii:row 3 ;
+    ascii:codeValue 51 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:digit3 ;
+    ascii:immediatelyPrecedes ascii:p3-4 ;
+    cov:clauseNumber "2" .
+
+ascii:p3-4 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "3/4"@en ;
+    ascii:column 3 ;
+    ascii:row 4 ;
+    ascii:codeValue 52 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:digit4 ;
+    ascii:immediatelyPrecedes ascii:p3-5 ;
+    cov:clauseNumber "2" .
+
+ascii:p3-5 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "3/5"@en ;
+    ascii:column 3 ;
+    ascii:row 5 ;
+    ascii:codeValue 53 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:digit5 ;
+    ascii:immediatelyPrecedes ascii:p3-6 ;
+    cov:clauseNumber "2" .
+
+ascii:p3-6 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "3/6"@en ;
+    ascii:column 3 ;
+    ascii:row 6 ;
+    ascii:codeValue 54 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:digit6 ;
+    ascii:immediatelyPrecedes ascii:p3-7 ;
+    cov:clauseNumber "2" .
+
+ascii:p3-7 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "3/7"@en ;
+    ascii:column 3 ;
+    ascii:row 7 ;
+    ascii:codeValue 55 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:digit7 ;
+    ascii:immediatelyPrecedes ascii:p3-8 ;
+    cov:clauseNumber "2" .
+
+ascii:p3-8 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "3/8"@en ;
+    ascii:column 3 ;
+    ascii:row 8 ;
+    ascii:codeValue 56 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:digit8 ;
+    ascii:immediatelyPrecedes ascii:p3-9 ;
+    cov:clauseNumber "2" .
+
+ascii:p3-9 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "3/9"@en ;
+    ascii:column 3 ;
+    ascii:row 9 ;
+    ascii:codeValue 57 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:digit9 ;
+    ascii:immediatelyPrecedes ascii:p3-10 ;
+    cov:clauseNumber "2" .
+
+ascii:p3-10 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "3/10"@en ;
+    ascii:column 3 ;
+    ascii:row 10 ;
+    ascii:codeValue 58 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:colon ;
+    ascii:immediatelyPrecedes ascii:p3-11 ;
+    cov:clauseNumber "2" .
+
+ascii:p3-11 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "3/11"@en ;
+    ascii:column 3 ;
+    ascii:row 11 ;
+    ascii:codeValue 59 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:semicolon ;
+    ascii:immediatelyPrecedes ascii:p3-12 ;
+    cov:clauseNumber "2" .
+
+ascii:p3-12 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "3/12"@en ;
+    ascii:column 3 ;
+    ascii:row 12 ;
+    ascii:codeValue 60 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:lessThan ;
+    ascii:immediatelyPrecedes ascii:p3-13 ;
+    cov:clauseNumber "2" .
+
+ascii:p3-13 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "3/13"@en ;
+    ascii:column 3 ;
+    ascii:row 13 ;
+    ascii:codeValue 61 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:equalsSign ;
+    ascii:immediatelyPrecedes ascii:p3-14 ;
+    cov:clauseNumber "2" .
+
+ascii:p3-14 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "3/14"@en ;
+    ascii:column 3 ;
+    ascii:row 14 ;
+    ascii:codeValue 62 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:greaterThan ;
+    ascii:immediatelyPrecedes ascii:p3-15 ;
+    cov:clauseNumber "2" .
+
+ascii:p3-15 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "3/15"@en ;
+    ascii:column 3 ;
+    ascii:row 15 ;
+    ascii:codeValue 63 ;
+    ascii:b7 0 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:questionMark ;
+    ascii:immediatelyPrecedes ascii:p4-0 ;
+    cov:clauseNumber "2" .
+
+ascii:p4-0 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "4/0"@en ;
+    ascii:column 4 ;
+    ascii:row 0 ;
+    ascii:codeValue 64 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:commercialAt ;
+    ascii:immediatelyPrecedes ascii:p4-1 ;
+    cov:clauseNumber "2" .
+
+ascii:p4-1 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "4/1"@en ;
+    ascii:column 4 ;
+    ascii:row 1 ;
+    ascii:codeValue 65 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinCapitalA ;
+    ascii:immediatelyPrecedes ascii:p4-2 ;
+    cov:clauseNumber "2" .
+
+ascii:p4-2 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "4/2"@en ;
+    ascii:column 4 ;
+    ascii:row 2 ;
+    ascii:codeValue 66 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinCapitalB ;
+    ascii:immediatelyPrecedes ascii:p4-3 ;
+    cov:clauseNumber "2" .
+
+ascii:p4-3 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "4/3"@en ;
+    ascii:column 4 ;
+    ascii:row 3 ;
+    ascii:codeValue 67 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinCapitalC ;
+    ascii:immediatelyPrecedes ascii:p4-4 ;
+    cov:clauseNumber "2" .
+
+ascii:p4-4 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "4/4"@en ;
+    ascii:column 4 ;
+    ascii:row 4 ;
+    ascii:codeValue 68 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinCapitalD ;
+    ascii:immediatelyPrecedes ascii:p4-5 ;
+    cov:clauseNumber "2" .
+
+ascii:p4-5 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "4/5"@en ;
+    ascii:column 4 ;
+    ascii:row 5 ;
+    ascii:codeValue 69 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinCapitalE ;
+    ascii:immediatelyPrecedes ascii:p4-6 ;
+    cov:clauseNumber "2" .
+
+ascii:p4-6 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "4/6"@en ;
+    ascii:column 4 ;
+    ascii:row 6 ;
+    ascii:codeValue 70 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinCapitalF ;
+    ascii:immediatelyPrecedes ascii:p4-7 ;
+    cov:clauseNumber "2" .
+
+ascii:p4-7 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "4/7"@en ;
+    ascii:column 4 ;
+    ascii:row 7 ;
+    ascii:codeValue 71 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinCapitalG ;
+    ascii:immediatelyPrecedes ascii:p4-8 ;
+    cov:clauseNumber "2" .
+
+ascii:p4-8 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "4/8"@en ;
+    ascii:column 4 ;
+    ascii:row 8 ;
+    ascii:codeValue 72 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinCapitalH ;
+    ascii:immediatelyPrecedes ascii:p4-9 ;
+    cov:clauseNumber "2" .
+
+ascii:p4-9 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "4/9"@en ;
+    ascii:column 4 ;
+    ascii:row 9 ;
+    ascii:codeValue 73 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinCapitalI ;
+    ascii:immediatelyPrecedes ascii:p4-10 ;
+    cov:clauseNumber "2" .
+
+ascii:p4-10 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "4/10"@en ;
+    ascii:column 4 ;
+    ascii:row 10 ;
+    ascii:codeValue 74 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinCapitalJ ;
+    ascii:immediatelyPrecedes ascii:p4-11 ;
+    cov:clauseNumber "2" .
+
+ascii:p4-11 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "4/11"@en ;
+    ascii:column 4 ;
+    ascii:row 11 ;
+    ascii:codeValue 75 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinCapitalK ;
+    ascii:immediatelyPrecedes ascii:p4-12 ;
+    cov:clauseNumber "2" .
+
+ascii:p4-12 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "4/12"@en ;
+    ascii:column 4 ;
+    ascii:row 12 ;
+    ascii:codeValue 76 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinCapitalL ;
+    ascii:immediatelyPrecedes ascii:p4-13 ;
+    cov:clauseNumber "2" .
+
+ascii:p4-13 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "4/13"@en ;
+    ascii:column 4 ;
+    ascii:row 13 ;
+    ascii:codeValue 77 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinCapitalM ;
+    ascii:immediatelyPrecedes ascii:p4-14 ;
+    cov:clauseNumber "2" .
+
+ascii:p4-14 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "4/14"@en ;
+    ascii:column 4 ;
+    ascii:row 14 ;
+    ascii:codeValue 78 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinCapitalN ;
+    ascii:immediatelyPrecedes ascii:p4-15 ;
+    cov:clauseNumber "2" .
+
+ascii:p4-15 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "4/15"@en ;
+    ascii:column 4 ;
+    ascii:row 15 ;
+    ascii:codeValue 79 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinCapitalO ;
+    ascii:immediatelyPrecedes ascii:p5-0 ;
+    cov:clauseNumber "2" .
+
+ascii:p5-0 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "5/0"@en ;
+    ascii:column 5 ;
+    ascii:row 0 ;
+    ascii:codeValue 80 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinCapitalP ;
+    ascii:immediatelyPrecedes ascii:p5-1 ;
+    cov:clauseNumber "2" .
+
+ascii:p5-1 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "5/1"@en ;
+    ascii:column 5 ;
+    ascii:row 1 ;
+    ascii:codeValue 81 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinCapitalQ ;
+    ascii:immediatelyPrecedes ascii:p5-2 ;
+    cov:clauseNumber "2" .
+
+ascii:p5-2 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "5/2"@en ;
+    ascii:column 5 ;
+    ascii:row 2 ;
+    ascii:codeValue 82 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinCapitalR ;
+    ascii:immediatelyPrecedes ascii:p5-3 ;
+    cov:clauseNumber "2" .
+
+ascii:p5-3 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "5/3"@en ;
+    ascii:column 5 ;
+    ascii:row 3 ;
+    ascii:codeValue 83 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinCapitalS ;
+    ascii:immediatelyPrecedes ascii:p5-4 ;
+    cov:clauseNumber "2" .
+
+ascii:p5-4 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "5/4"@en ;
+    ascii:column 5 ;
+    ascii:row 4 ;
+    ascii:codeValue 84 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinCapitalT ;
+    ascii:immediatelyPrecedes ascii:p5-5 ;
+    cov:clauseNumber "2" .
+
+ascii:p5-5 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "5/5"@en ;
+    ascii:column 5 ;
+    ascii:row 5 ;
+    ascii:codeValue 85 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinCapitalU ;
+    ascii:immediatelyPrecedes ascii:p5-6 ;
+    cov:clauseNumber "2" .
+
+ascii:p5-6 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "5/6"@en ;
+    ascii:column 5 ;
+    ascii:row 6 ;
+    ascii:codeValue 86 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinCapitalV ;
+    ascii:immediatelyPrecedes ascii:p5-7 ;
+    cov:clauseNumber "2" .
+
+ascii:p5-7 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "5/7"@en ;
+    ascii:column 5 ;
+    ascii:row 7 ;
+    ascii:codeValue 87 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinCapitalW ;
+    ascii:immediatelyPrecedes ascii:p5-8 ;
+    cov:clauseNumber "2" .
+
+ascii:p5-8 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "5/8"@en ;
+    ascii:column 5 ;
+    ascii:row 8 ;
+    ascii:codeValue 88 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinCapitalX ;
+    ascii:immediatelyPrecedes ascii:p5-9 ;
+    cov:clauseNumber "2" .
+
+ascii:p5-9 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "5/9"@en ;
+    ascii:column 5 ;
+    ascii:row 9 ;
+    ascii:codeValue 89 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinCapitalY ;
+    ascii:immediatelyPrecedes ascii:p5-10 ;
+    cov:clauseNumber "2" .
+
+ascii:p5-10 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "5/10"@en ;
+    ascii:column 5 ;
+    ascii:row 10 ;
+    ascii:codeValue 90 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinCapitalZ ;
+    ascii:immediatelyPrecedes ascii:p5-11 ;
+    cov:clauseNumber "2" .
+
+ascii:p5-11 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "5/11"@en ;
+    ascii:column 5 ;
+    ascii:row 11 ;
+    ascii:codeValue 91 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:leftBracket ;
+    ascii:immediatelyPrecedes ascii:p5-12 ;
+    cov:clauseNumber "2" .
+
+ascii:p5-12 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "5/12"@en ;
+    ascii:column 5 ;
+    ascii:row 12 ;
+    ascii:codeValue 92 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:reverseSolidus ;
+    ascii:immediatelyPrecedes ascii:p5-13 ;
+    cov:clauseNumber "2" .
+
+ascii:p5-13 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "5/13"@en ;
+    ascii:column 5 ;
+    ascii:row 13 ;
+    ascii:codeValue 93 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:rightBracket ;
+    ascii:immediatelyPrecedes ascii:p5-14 ;
+    cov:clauseNumber "2" .
+
+ascii:p5-14 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "5/14"@en ;
+    ascii:column 5 ;
+    ascii:row 14 ;
+    ascii:codeValue 94 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:circumflex ;
+    ascii:immediatelyPrecedes ascii:p5-15 ;
+    cov:clauseNumber "2" .
+
+ascii:p5-15 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "5/15"@en ;
+    ascii:column 5 ;
+    ascii:row 15 ;
+    ascii:codeValue 95 ;
+    ascii:b7 1 ;
+    ascii:b6 0 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:lowLine ;
+    ascii:immediatelyPrecedes ascii:p6-0 ;
+    cov:clauseNumber "2" .
+
+ascii:p6-0 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "6/0"@en ;
+    ascii:column 6 ;
+    ascii:row 0 ;
+    ascii:codeValue 96 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:graveAccent ;
+    ascii:immediatelyPrecedes ascii:p6-1 ;
+    cov:clauseNumber "2" .
+
+ascii:p6-1 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "6/1"@en ;
+    ascii:column 6 ;
+    ascii:row 1 ;
+    ascii:codeValue 97 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinSmalla ;
+    ascii:immediatelyPrecedes ascii:p6-2 ;
+    cov:clauseNumber "2" .
+
+ascii:p6-2 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "6/2"@en ;
+    ascii:column 6 ;
+    ascii:row 2 ;
+    ascii:codeValue 98 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinSmallb ;
+    ascii:immediatelyPrecedes ascii:p6-3 ;
+    cov:clauseNumber "2" .
+
+ascii:p6-3 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "6/3"@en ;
+    ascii:column 6 ;
+    ascii:row 3 ;
+    ascii:codeValue 99 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinSmallc ;
+    ascii:immediatelyPrecedes ascii:p6-4 ;
+    cov:clauseNumber "2" .
+
+ascii:p6-4 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "6/4"@en ;
+    ascii:column 6 ;
+    ascii:row 4 ;
+    ascii:codeValue 100 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinSmalld ;
+    ascii:immediatelyPrecedes ascii:p6-5 ;
+    cov:clauseNumber "2" .
+
+ascii:p6-5 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "6/5"@en ;
+    ascii:column 6 ;
+    ascii:row 5 ;
+    ascii:codeValue 101 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinSmalle ;
+    ascii:immediatelyPrecedes ascii:p6-6 ;
+    cov:clauseNumber "2" .
+
+ascii:p6-6 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "6/6"@en ;
+    ascii:column 6 ;
+    ascii:row 6 ;
+    ascii:codeValue 102 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinSmallf ;
+    ascii:immediatelyPrecedes ascii:p6-7 ;
+    cov:clauseNumber "2" .
+
+ascii:p6-7 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "6/7"@en ;
+    ascii:column 6 ;
+    ascii:row 7 ;
+    ascii:codeValue 103 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinSmallg ;
+    ascii:immediatelyPrecedes ascii:p6-8 ;
+    cov:clauseNumber "2" .
+
+ascii:p6-8 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "6/8"@en ;
+    ascii:column 6 ;
+    ascii:row 8 ;
+    ascii:codeValue 104 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinSmallh ;
+    ascii:immediatelyPrecedes ascii:p6-9 ;
+    cov:clauseNumber "2" .
+
+ascii:p6-9 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "6/9"@en ;
+    ascii:column 6 ;
+    ascii:row 9 ;
+    ascii:codeValue 105 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinSmalli ;
+    ascii:immediatelyPrecedes ascii:p6-10 ;
+    cov:clauseNumber "2" .
+
+ascii:p6-10 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "6/10"@en ;
+    ascii:column 6 ;
+    ascii:row 10 ;
+    ascii:codeValue 106 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinSmallj ;
+    ascii:immediatelyPrecedes ascii:p6-11 ;
+    cov:clauseNumber "2" .
+
+ascii:p6-11 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "6/11"@en ;
+    ascii:column 6 ;
+    ascii:row 11 ;
+    ascii:codeValue 107 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinSmallk ;
+    ascii:immediatelyPrecedes ascii:p6-12 ;
+    cov:clauseNumber "2" .
+
+ascii:p6-12 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "6/12"@en ;
+    ascii:column 6 ;
+    ascii:row 12 ;
+    ascii:codeValue 108 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinSmalll ;
+    ascii:immediatelyPrecedes ascii:p6-13 ;
+    cov:clauseNumber "2" .
+
+ascii:p6-13 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "6/13"@en ;
+    ascii:column 6 ;
+    ascii:row 13 ;
+    ascii:codeValue 109 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinSmallm ;
+    ascii:immediatelyPrecedes ascii:p6-14 ;
+    cov:clauseNumber "2" .
+
+ascii:p6-14 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "6/14"@en ;
+    ascii:column 6 ;
+    ascii:row 14 ;
+    ascii:codeValue 110 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinSmalln ;
+    ascii:immediatelyPrecedes ascii:p6-15 ;
+    cov:clauseNumber "2" .
+
+ascii:p6-15 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "6/15"@en ;
+    ascii:column 6 ;
+    ascii:row 15 ;
+    ascii:codeValue 111 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 0 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinSmallo ;
+    ascii:immediatelyPrecedes ascii:p7-0 ;
+    cov:clauseNumber "2" .
+
+ascii:p7-0 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "7/0"@en ;
+    ascii:column 7 ;
+    ascii:row 0 ;
+    ascii:codeValue 112 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinSmallp ;
+    ascii:immediatelyPrecedes ascii:p7-1 ;
+    cov:clauseNumber "2" .
+
+ascii:p7-1 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "7/1"@en ;
+    ascii:column 7 ;
+    ascii:row 1 ;
+    ascii:codeValue 113 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinSmallq ;
+    ascii:immediatelyPrecedes ascii:p7-2 ;
+    cov:clauseNumber "2" .
+
+ascii:p7-2 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "7/2"@en ;
+    ascii:column 7 ;
+    ascii:row 2 ;
+    ascii:codeValue 114 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinSmallr ;
+    ascii:immediatelyPrecedes ascii:p7-3 ;
+    cov:clauseNumber "2" .
+
+ascii:p7-3 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "7/3"@en ;
+    ascii:column 7 ;
+    ascii:row 3 ;
+    ascii:codeValue 115 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinSmalls ;
+    ascii:immediatelyPrecedes ascii:p7-4 ;
+    cov:clauseNumber "2" .
+
+ascii:p7-4 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "7/4"@en ;
+    ascii:column 7 ;
+    ascii:row 4 ;
+    ascii:codeValue 116 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinSmallt ;
+    ascii:immediatelyPrecedes ascii:p7-5 ;
+    cov:clauseNumber "2" .
+
+ascii:p7-5 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "7/5"@en ;
+    ascii:column 7 ;
+    ascii:row 5 ;
+    ascii:codeValue 117 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinSmallu ;
+    ascii:immediatelyPrecedes ascii:p7-6 ;
+    cov:clauseNumber "2" .
+
+ascii:p7-6 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "7/6"@en ;
+    ascii:column 7 ;
+    ascii:row 6 ;
+    ascii:codeValue 118 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinSmallv ;
+    ascii:immediatelyPrecedes ascii:p7-7 ;
+    cov:clauseNumber "2" .
+
+ascii:p7-7 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "7/7"@en ;
+    ascii:column 7 ;
+    ascii:row 7 ;
+    ascii:codeValue 119 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 0 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinSmallw ;
+    ascii:immediatelyPrecedes ascii:p7-8 ;
+    cov:clauseNumber "2" .
+
+ascii:p7-8 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "7/8"@en ;
+    ascii:column 7 ;
+    ascii:row 8 ;
+    ascii:codeValue 120 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinSmallx ;
+    ascii:immediatelyPrecedes ascii:p7-9 ;
+    cov:clauseNumber "2" .
+
+ascii:p7-9 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "7/9"@en ;
+    ascii:column 7 ;
+    ascii:row 9 ;
+    ascii:codeValue 121 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:latinSmally ;
+    ascii:immediatelyPrecedes ascii:p7-10 ;
+    cov:clauseNumber "2" .
+
+ascii:p7-10 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "7/10"@en ;
+    ascii:column 7 ;
+    ascii:row 10 ;
+    ascii:codeValue 122 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:latinSmallz ;
+    ascii:immediatelyPrecedes ascii:p7-11 ;
+    cov:clauseNumber "2" .
+
+ascii:p7-11 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "7/11"@en ;
+    ascii:column 7 ;
+    ascii:row 11 ;
+    ascii:codeValue 123 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 0 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:leftBrace ;
+    ascii:immediatelyPrecedes ascii:p7-12 ;
+    cov:clauseNumber "2" .
+
+ascii:p7-12 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "7/12"@en ;
+    ascii:column 7 ;
+    ascii:row 12 ;
+    ascii:codeValue 124 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:verticalLine ;
+    ascii:immediatelyPrecedes ascii:p7-13 ;
+    cov:clauseNumber "2" .
+
+ascii:p7-13 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "7/13"@en ;
+    ascii:column 7 ;
+    ascii:row 13 ;
+    ascii:codeValue 125 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 0 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:rightBrace ;
+    ascii:immediatelyPrecedes ascii:p7-14 ;
+    cov:clauseNumber "2" .
+
+ascii:p7-14 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "7/14"@en ;
+    ascii:column 7 ;
+    ascii:row 14 ;
+    ascii:codeValue 126 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 0 ;
+    ascii:assignedCharacter ascii:tilde ;
+    ascii:immediatelyPrecedes ascii:p7-15 ;
+    cov:clauseNumber "2" .
+
+ascii:p7-15 a owl:NamedIndividual, ascii:CodePosition ;
+    rdfs:label "7/15"@en ;
+    ascii:column 7 ;
+    ascii:row 15 ;
+    ascii:codeValue 127 ;
+    ascii:b7 1 ;
+    ascii:b6 1 ;
+    ascii:b5 1 ;
+    ascii:b4 1 ;
+    ascii:b3 1 ;
+    ascii:b2 1 ;
+    ascii:b1 1 ;
+    ascii:assignedCharacter ascii:delete ;
+    cov:clauseNumber "2" .
+
+ascii:p2-3 ascii:permittedSubstitute ascii:poundsSterling .

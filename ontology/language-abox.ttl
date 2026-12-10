@@ -1,0 +1,85 @@
+@prefix ascii: <https://hiltonroscoe.com/ns/gufo/ascii#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#language-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ascii#> , <https://hiltonroscoe.com/ns/gufo/ascii#language> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:label "gUFO-ASCII language examples"@en ;
+    rdfs:comment """
+        Modeled edition: RFC 20, 16 October 1969, copying the USAS X3.4-1968 code table.
+        The spine imports http://purl.org/nemo/gufo# and
+        https://hiltonroscoe.com/ns/gufo/markup# and no other ontology.
+        Those two imports are not reference-table rows.
+
+        USAS X3.4-1968. The RFC copies that table. No ontology models that edition.
+        T4 citation: markup:ReferencedPublication. No class of that document is
+        declared in this namespace. The code classes belong here because the RFC
+        states that table.
+
+        ANSI X3.4, undated. The family track identifier. It names neither the
+        1968 edition nor the 1986 edition. T4 citation. Not an import.
+
+        ANSI X3.4-1986. A later national edition named by the family, not the
+        edition this RFC copies. The bare name ASCII ordinarily meaning the
+        latest issue does not make the 1986 axioms hold, and the edition strings
+        do not match. T4 citation. Not an import. Not a subclass.
+
+        ECMA-6, the ISO 7-bit set. A different standard grouped in the family.
+        T4 citation. Not an import. No ECMA class is declared here.
+
+        The RFC info page is the same document as the modeled edition.
+        The appendixes named in the notes are not in the pinned text. T4 citation.
+        Their rules are not axioms. Grove, XDM, functions, serialization, XML,
+        SGML, and Unicode are not incorporated.
+    """@en .
+
+ascii:usAscii a ascii:CodedCharacterSet ;
+    rdfs:label "USASCII"@en ;
+    skos:definition "The seven-bit code this Internet Standard states. The designations ASCII and USASCII both name it."@en ;
+    ascii:statedIssue ascii:issue1968 ;
+    ascii:usedOn ascii:primaryConnection ;
+    cov:clauseNumber "0" , "1" , "3" .
+
+ascii:issue1968 a ascii:EditionDesignation ;
+    rdfs:label "1968"@en ;
+    cov:clauseNumber "3" .
+
+ascii:rfc20 a markup:NormativePublication, markup:HostSpecification ;
+    rdfs:label "RFC 20"@en ;
+    skos:definition "The Internet Standard of 16 October 1969 that states this coded set for network interchange."@en ;
+    markup:defines ascii:usAscii ;
+    cov:clauseNumber "0" .
+
+ascii:highBitClear a ascii:HighOrderBitConstraint ;
+    rdfs:label "high-order bit clear"@en ;
+    cov:clauseNumber "0" .
+
+ascii:primaryConnection a ascii:InterchangeUse ;
+    rdfs:label "host-to-host primary connection"@en ;
+    cov:clauseNumber "0" .
+
+ascii:sriHost a ascii:ReceivingHost ;
+    rdfs:label "SRI host"@en .
+
+ascii:uclaHost a ascii:ReceivingHost ;
+    rdfs:label "UCLA host"@en .
+
+ascii:sriBreak a ascii:HostBreakConvention ;
+    ascii:chosenBreak ascii:fullStop ;
+    ascii:adoptedBy ascii:sriHost .
+
+ascii:uclaBreak a ascii:HostBreakConvention ;
+    ascii:chosenBreak ascii:carriageReturn ;
+    ascii:adoptedBy ascii:uclaHost .
+
+ascii:sampleByte a ascii:NetworkInterchangeByte ;
+    ascii:highOrderBit 0 ;
+    ascii:lowSevenBits ascii:p4-11 .
