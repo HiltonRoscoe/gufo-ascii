@@ -1,0 +1,13 @@
+context AsciiEndBlock /* Shallow phase for 5.2. open or blockEnded. A block is not a gUFO class in this closure. The constants are machine state, not a gUFO class and not a second enumeration of an OWL class. This context extends nothing. */
+
+sets
+  Phase /* open or blockEnded. A block is not a gUFO class in this closure. */
+
+constants
+  open
+  blockEnded
+
+axioms
+  @phases partition(Phase,{open},{blockEnded}) /* The two phases are distinct and exhaust Phase. */
+
+end

@@ -1,0 +1,13 @@
+context AsciiShiftIn /* Shallow phase for 5.2. outside or standard. Not an OWL class and not the two interpretation classes. The constants are machine state, not a gUFO class and not a second enumeration of an OWL class. This context extends nothing. */
+
+sets
+  Phase /* outside or standard. Not an OWL class and not the two interpretation classes. */
+
+constants
+  outside
+  standard
+
+axioms
+  @phases partition(Phase,{outside},{standard}) /* The two phases are distinct and exhaust Phase. */
+
+end

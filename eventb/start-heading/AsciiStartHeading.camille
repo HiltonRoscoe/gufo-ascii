@@ -1,0 +1,13 @@
+context AsciiStartHeading /* Shallow phase for 5.2. idle or heading. A heading is not a gUFO class in this closure. The constants are machine state, not a gUFO class and not a second enumeration of an OWL class. This context extends nothing. */
+
+sets
+  Phase /* idle or heading. A heading is not a gUFO class in this closure. */
+
+constants
+  idle
+  heading
+
+axioms
+  @phases partition(Phase,{idle},{heading}) /* The two phases are distinct and exhaust Phase. */
+
+end

@@ -1,0 +1,24 @@
+machine LineFeed /* Clause 5.2 moves the printing position to the next printing line. */
+
+sees AsciiLineFeed
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ placed
+  end
+
+  event lineFeed /* Clause 5.2 moves the printing position to the next printing line. */
+  where
+  @grd_phase phase=placed
+  then
+  @act_phase phase ≔ nextLine
+  end
+
+end

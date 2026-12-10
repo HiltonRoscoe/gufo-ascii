@@ -1,0 +1,32 @@
+machine EndHeading_flag /* Superposition. phase is retained. doneFlag records that the after-state holds. The gluing invariant is phase = headingClosed exactly when doneFlag is TRUE. */
+
+refines EndHeading
+
+sees AsciiEndHeading
+
+variables
+  phase /* Retained from EndHeading. */
+  doneFlag /* The after-state holds. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag doneFlag∈BOOL
+  @glue phase=headingClosed⇔doneFlag=TRUE /* Gluing invariant. The flag is true exactly in the after-state. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ heading
+  @init_flag doneFlag ≔ FALSE
+  end
+
+  event endHeading /* Same enabling condition as the abstract event. Sets the flag as the phase becomes headingClosed. */
+  refines endHeading
+  where
+  @grd_phase phase=heading
+  then
+  @act_phase phase ≔ headingClosed
+  @act_flag doneFlag ≔ TRUE
+  end
+
+end

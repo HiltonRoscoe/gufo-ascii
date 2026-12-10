@@ -1,0 +1,855 @@
+@prefix ascii: <https://hiltonroscoe.com/ns/gufo/ascii#> .
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Sentences of RFC 20 considered for Rodin.
+# Not part of the reasoned ontology. No ASCII module imports this document
+# or https://hiltonroscoe.com/ns/gufo/eventb-coverage#.
+# The vocabulary is the ontology in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/ascii#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dc:title "gUFO-ASCII Event-B coverage"@en ;
+    rdfs:comment "Sentences of RFC 20 considered for Rodin. Developments are the directories under eventb/. This document does not import an ASCII module."@en .
+
+ascii:EventB-shift-out-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AsciiShiftOut.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/ascii#ShiftedSpan; carrier: none; class: Transition; claim: phase partition standard outside. Axiom phases partitions Phase into standard and outside. The constants are machine state. They are not a gUFO class and not a second enumeration of an OWL class."@en ;
+    rdfs:label "shift-out phase"@en .
+ascii:EventB-shift-out a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject ascii:OutsideStandardInterpretation ;
+    ebcov:rodinComponent "ShiftOut.bum" ;
+    ebcov:rodinElement "shiftOut" ;
+    ebcov:guard "phase=standard" ;
+    ebcov:action "phase ≔ outside" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/ascii#ShiftedSpan; carrier: https://hiltonroscoe.com/ns/gufo/ascii#OutsideStandardInterpretation; class: Transition; claim: standard, after outside. Clause 5.2 requires the combinations that follow shift out to be read outside the standard table. The character that occasions the step stays in the OWL module. This event does not redeclare that class."@en ;
+    rdfs:label "shift-out event"@en .
+ascii:EventB-shift-out-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject ascii:OutsideStandardInterpretation ;
+    ebcov:rodinComponent "ShiftOut_flag.bum" ;
+    ebcov:rodinElement "shiftOut" ;
+    ebcov:refines "shiftOut" ;
+    ebcov:guard "phase=standard" ;
+    ebcov:action "phase ≔ outside" ;
+    ebcov:action "doneFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/ascii#ShiftedSpan; carrier: https://hiltonroscoe.com/ns/gufo/ascii#OutsideStandardInterpretation; class: Transition; claim: standard, after outside. The concrete event sets the flag as the phase becomes outside."@en ;
+    rdfs:label "shift-out refinement"@en .
+ascii:EventB-shift-out-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ShiftOut_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals outside exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "shift-out gluing invariant"@en .
+ascii:EventB-shift-out-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ShiftOut_flag.bum" ;
+    ebcov:rodinElement "doneFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the after-state outside. The variable is not a gUFO class."@en ;
+    rdfs:label "shift-out flag"@en .
+ascii:EventB-shift-in-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AsciiShiftIn.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/ascii#ShiftedSpan; carrier: none; class: Transition; claim: phase partition outside standard. Axiom phases partitions Phase into outside and standard. The constants are machine state. They are not a gUFO class and not a second enumeration of an OWL class."@en ;
+    rdfs:label "shift-in phase"@en .
+ascii:EventB-shift-in a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject ascii:StandardTableInterpretation ;
+    ebcov:rodinComponent "ShiftIn.bum" ;
+    ebcov:rodinElement "shiftIn" ;
+    ebcov:guard "phase=outside" ;
+    ebcov:action "phase ≔ standard" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/ascii#ShiftedSpan; carrier: https://hiltonroscoe.com/ns/gufo/ascii#StandardTableInterpretation; class: Transition; claim: outside, after standard. Clause 5.2 requires the combinations that follow shift in to be read by the standard table. The character that occasions the step stays in the OWL module. This event does not redeclare that class."@en ;
+    rdfs:label "shift-in event"@en .
+ascii:EventB-shift-in-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject ascii:StandardTableInterpretation ;
+    ebcov:rodinComponent "ShiftIn_flag.bum" ;
+    ebcov:rodinElement "shiftIn" ;
+    ebcov:refines "shiftIn" ;
+    ebcov:guard "phase=outside" ;
+    ebcov:action "phase ≔ standard" ;
+    ebcov:action "doneFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/ascii#ShiftedSpan; carrier: https://hiltonroscoe.com/ns/gufo/ascii#StandardTableInterpretation; class: Transition; claim: outside, after standard. The concrete event sets the flag as the phase becomes standard."@en ;
+    rdfs:label "shift-in refinement"@en .
+ascii:EventB-shift-in-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ShiftIn_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals standard exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "shift-in gluing invariant"@en .
+ascii:EventB-shift-in-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ShiftIn_flag.bum" ;
+    ebcov:rodinElement "doneFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the after-state standard. The variable is not a gUFO class."@en ;
+    rdfs:label "shift-in flag"@en .
+ascii:EventB-backspace-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AsciiBackspace.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition placed back. Axiom phases partitions Phase into placed and back. The constants are machine state. They are not a gUFO class and not a second enumeration of an OWL class."@en ;
+    rdfs:label "backspace phase"@en .
+ascii:EventB-backspace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Backspace.bum" ;
+    ebcov:rodinElement "backspace" ;
+    ebcov:guard "phase=placed" ;
+    ebcov:action "phase ≔ back" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: placed, after back. Clause 5.2 moves the printing position one space backward on the same line. The character that occasions the step stays in the OWL module. This event does not redeclare that class."@en ;
+    rdfs:label "backspace event"@en .
+ascii:EventB-backspace-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Backspace_flag.bum" ;
+    ebcov:rodinElement "backspace" ;
+    ebcov:refines "backspace" ;
+    ebcov:guard "phase=placed" ;
+    ebcov:action "phase ≔ back" ;
+    ebcov:action "doneFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: placed, after back. The concrete event sets the flag as the phase becomes back."@en ;
+    rdfs:label "backspace refinement"@en .
+ascii:EventB-backspace-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Backspace_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals back exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "backspace gluing invariant"@en .
+ascii:EventB-backspace-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Backspace_flag.bum" ;
+    ebcov:rodinElement "doneFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the after-state back. The variable is not a gUFO class."@en ;
+    rdfs:label "backspace flag"@en .
+ascii:EventB-line-feed-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AsciiLineFeed.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition placed nextLine. Axiom phases partitions Phase into placed and nextLine. The constants are machine state. They are not a gUFO class and not a second enumeration of an OWL class."@en ;
+    rdfs:label "line-feed phase"@en .
+ascii:EventB-line-feed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LineFeed.bum" ;
+    ebcov:rodinElement "lineFeed" ;
+    ebcov:guard "phase=placed" ;
+    ebcov:action "phase ≔ nextLine" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: placed, after nextLine. Clause 5.2 moves the printing position to the next printing line. The character that occasions the step stays in the OWL module. This event does not redeclare that class."@en ;
+    rdfs:label "line-feed event"@en .
+ascii:EventB-line-feed-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LineFeed_flag.bum" ;
+    ebcov:rodinElement "lineFeed" ;
+    ebcov:refines "lineFeed" ;
+    ebcov:guard "phase=placed" ;
+    ebcov:action "phase ≔ nextLine" ;
+    ebcov:action "doneFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: placed, after nextLine. The concrete event sets the flag as the phase becomes nextLine."@en ;
+    rdfs:label "line-feed refinement"@en .
+ascii:EventB-line-feed-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LineFeed_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals nextLine exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "line-feed gluing invariant"@en .
+ascii:EventB-line-feed-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LineFeed_flag.bum" ;
+    ebcov:rodinElement "doneFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the after-state nextLine. The variable is not a gUFO class."@en ;
+    rdfs:label "line-feed flag"@en .
+ascii:EventB-carriage-return-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AsciiCarriageReturn.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition placed lineStart. Axiom phases partitions Phase into placed and lineStart. The constants are machine state. They are not a gUFO class and not a second enumeration of an OWL class."@en ;
+    rdfs:label "carriage-return phase"@en .
+ascii:EventB-carriage-return a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "CarriageReturn.bum" ;
+    ebcov:rodinElement "carriageReturn" ;
+    ebcov:guard "phase=placed" ;
+    ebcov:action "phase ≔ lineStart" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: placed, after lineStart. Clause 5.2 moves the printing position to the first position on the same line. The character that occasions the step stays in the OWL module. This event does not redeclare that class."@en ;
+    rdfs:label "carriage-return event"@en .
+ascii:EventB-carriage-return-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CarriageReturn_flag.bum" ;
+    ebcov:rodinElement "carriageReturn" ;
+    ebcov:refines "carriageReturn" ;
+    ebcov:guard "phase=placed" ;
+    ebcov:action "phase ≔ lineStart" ;
+    ebcov:action "doneFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: placed, after lineStart. The concrete event sets the flag as the phase becomes lineStart."@en ;
+    rdfs:label "carriage-return refinement"@en .
+ascii:EventB-carriage-return-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CarriageReturn_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals lineStart exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "carriage-return gluing invariant"@en .
+ascii:EventB-carriage-return-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CarriageReturn_flag.bum" ;
+    ebcov:rodinElement "doneFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the after-state lineStart. The variable is not a gUFO class."@en ;
+    rdfs:label "carriage-return flag"@en .
+ascii:EventB-space-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AsciiSpace.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition placed forward. Axiom phases partitions Phase into placed and forward. The constants are machine state. They are not a gUFO class and not a second enumeration of an OWL class."@en ;
+    rdfs:label "space phase"@en .
+ascii:EventB-space a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "SpaceAdvance.bum" ;
+    ebcov:rodinElement "spaceAdvance" ;
+    ebcov:guard "phase=placed" ;
+    ebcov:action "phase ≔ forward" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: placed, after forward. Clause 5.3 moves the printing position one position forward. The character that occasions the step stays in the OWL module. This event does not redeclare that class."@en ;
+    rdfs:label "space event"@en .
+ascii:EventB-space-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SpaceAdvance_flag.bum" ;
+    ebcov:rodinElement "spaceAdvance" ;
+    ebcov:refines "spaceAdvance" ;
+    ebcov:guard "phase=placed" ;
+    ebcov:action "phase ≔ forward" ;
+    ebcov:action "doneFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: placed, after forward. The concrete event sets the flag as the phase becomes forward."@en ;
+    rdfs:label "space refinement"@en .
+ascii:EventB-space-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SpaceAdvance_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals forward exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "space gluing invariant"@en .
+ascii:EventB-space-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SpaceAdvance_flag.bum" ;
+    ebcov:rodinElement "doneFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the after-state forward. The variable is not a gUFO class."@en ;
+    rdfs:label "space flag"@en .
+ascii:EventB-delete-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AsciiDelete.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition marked obliterated. Axiom phases partitions Phase into marked and obliterated. The constants are machine state. They are not a gUFO class and not a second enumeration of an OWL class."@en ;
+    rdfs:label "delete phase"@en .
+ascii:EventB-delete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "DeleteMark.bum" ;
+    ebcov:rodinElement "deleteMark" ;
+    ebcov:guard "phase=marked" ;
+    ebcov:action "phase ≔ obliterated" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: marked, after obliterated. Clause 5.2 obliterates an unwanted mark on perforated tape. The character that occasions the step stays in the OWL module. This event does not redeclare that class."@en ;
+    rdfs:label "delete event"@en .
+ascii:EventB-delete-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DeleteMark_flag.bum" ;
+    ebcov:rodinElement "deleteMark" ;
+    ebcov:refines "deleteMark" ;
+    ebcov:guard "phase=marked" ;
+    ebcov:action "phase ≔ obliterated" ;
+    ebcov:action "doneFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: marked, after obliterated. The concrete event sets the flag as the phase becomes obliterated."@en ;
+    rdfs:label "delete refinement"@en .
+ascii:EventB-delete-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DeleteMark_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals obliterated exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "delete gluing invariant"@en .
+ascii:EventB-delete-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DeleteMark_flag.bum" ;
+    ebcov:rodinElement "doneFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the after-state obliterated. The variable is not a gUFO class."@en ;
+    rdfs:label "delete flag"@en .
+ascii:EventB-start-heading-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AsciiStartHeading.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition idle heading. Axiom phases partitions Phase into idle and heading. The constants are machine state. They are not a gUFO class and not a second enumeration of an OWL class."@en ;
+    rdfs:label "start-heading phase"@en .
+ascii:EventB-start-heading a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "StartHeading.bum" ;
+    ebcov:rodinElement "startHeading" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:action "phase ≔ heading" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: idle, after heading. Clause 5.2 opens a heading, the sequence of routing information that follows start of heading. The character that occasions the step stays in the OWL module. This event does not redeclare that class."@en ;
+    rdfs:label "start-heading event"@en .
+ascii:EventB-start-heading-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StartHeading_flag.bum" ;
+    ebcov:rodinElement "startHeading" ;
+    ebcov:refines "startHeading" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:action "phase ≔ heading" ;
+    ebcov:action "doneFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: idle, after heading. The concrete event sets the flag as the phase becomes heading."@en ;
+    rdfs:label "start-heading refinement"@en .
+ascii:EventB-start-heading-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StartHeading_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals heading exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "start-heading gluing invariant"@en .
+ascii:EventB-start-heading-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StartHeading_flag.bum" ;
+    ebcov:rodinElement "doneFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the after-state heading. The variable is not a gUFO class."@en ;
+    rdfs:label "start-heading flag"@en .
+ascii:EventB-end-heading-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AsciiEndHeading.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition heading headingClosed. Axiom phases partitions Phase into heading and headingClosed. The constants are machine state. They are not a gUFO class and not a second enumeration of an OWL class."@en ;
+    rdfs:label "end-heading phase"@en .
+ascii:EventB-end-heading a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "EndHeading.bum" ;
+    ebcov:rodinElement "endHeading" ;
+    ebcov:guard "phase=heading" ;
+    ebcov:action "phase ≔ headingClosed" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: heading, after headingClosed. Clause 5.2 gives start of text the effect of terminating a heading. The character that occasions the step stays in the OWL module. This event does not redeclare that class."@en ;
+    rdfs:label "end-heading event"@en .
+ascii:EventB-end-heading-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EndHeading_flag.bum" ;
+    ebcov:rodinElement "endHeading" ;
+    ebcov:refines "endHeading" ;
+    ebcov:guard "phase=heading" ;
+    ebcov:action "phase ≔ headingClosed" ;
+    ebcov:action "doneFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: heading, after headingClosed. The concrete event sets the flag as the phase becomes headingClosed."@en ;
+    rdfs:label "end-heading refinement"@en .
+ascii:EventB-end-heading-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EndHeading_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals headingClosed exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "end-heading gluing invariant"@en .
+ascii:EventB-end-heading-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EndHeading_flag.bum" ;
+    ebcov:rodinElement "doneFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the after-state headingClosed. The variable is not a gUFO class."@en ;
+    rdfs:label "end-heading flag"@en .
+ascii:EventB-start-text-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AsciiStartText.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition idle text. Axiom phases partitions Phase into idle and text. The constants are machine state. They are not a gUFO class and not a second enumeration of an OWL class."@en ;
+    rdfs:label "start-text phase"@en .
+ascii:EventB-start-text a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "StartText.bum" ;
+    ebcov:rodinElement "startText" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:action "phase ≔ text" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: idle, after text. Clause 5.2 opens a text, the sequence that is transmitted as one entity. The character that occasions the step stays in the OWL module. This event does not redeclare that class."@en ;
+    rdfs:label "start-text event"@en .
+ascii:EventB-start-text-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StartText_flag.bum" ;
+    ebcov:rodinElement "startText" ;
+    ebcov:refines "startText" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:action "phase ≔ text" ;
+    ebcov:action "doneFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: idle, after text. The concrete event sets the flag as the phase becomes text."@en ;
+    rdfs:label "start-text refinement"@en .
+ascii:EventB-start-text-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StartText_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals text exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "start-text gluing invariant"@en .
+ascii:EventB-start-text-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StartText_flag.bum" ;
+    ebcov:rodinElement "doneFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the after-state text. The variable is not a gUFO class."@en ;
+    rdfs:label "start-text flag"@en .
+ascii:EventB-end-text-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AsciiEndText.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition text textEnded. Axiom phases partitions Phase into text and textEnded. The constants are machine state. They are not a gUFO class and not a second enumeration of an OWL class."@en ;
+    rdfs:label "end-text phase"@en .
+ascii:EventB-end-text a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "EndText.bum" ;
+    ebcov:rodinElement "endText" ;
+    ebcov:guard "phase=text" ;
+    ebcov:action "phase ≔ textEnded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: text, after textEnded. Clause 5.2 ends a text that start of text began. The character that occasions the step stays in the OWL module. This event does not redeclare that class."@en ;
+    rdfs:label "end-text event"@en .
+ascii:EventB-end-text-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EndText_flag.bum" ;
+    ebcov:rodinElement "endText" ;
+    ebcov:refines "endText" ;
+    ebcov:guard "phase=text" ;
+    ebcov:action "phase ≔ textEnded" ;
+    ebcov:action "doneFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: text, after textEnded. The concrete event sets the flag as the phase becomes textEnded."@en ;
+    rdfs:label "end-text refinement"@en .
+ascii:EventB-end-text-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EndText_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals textEnded exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "end-text gluing invariant"@en .
+ascii:EventB-end-text-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EndText_flag.bum" ;
+    ebcov:rodinElement "doneFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the after-state textEnded. The variable is not a gUFO class."@en ;
+    rdfs:label "end-text flag"@en .
+ascii:EventB-end-transmission-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AsciiEndTransmission.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition open concluded. Axiom phases partitions Phase into open and concluded. The constants are machine state. They are not a gUFO class and not a second enumeration of an OWL class."@en ;
+    rdfs:label "end-transmission phase"@en .
+ascii:EventB-end-transmission a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "EndTransmission.bum" ;
+    ebcov:rodinElement "endTransmission" ;
+    ebcov:guard "phase=open" ;
+    ebcov:action "phase ≔ concluded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: open, after concluded. Clause 5.2 marks the conclusion of a transmission. The character that occasions the step stays in the OWL module. This event does not redeclare that class."@en ;
+    rdfs:label "end-transmission event"@en .
+ascii:EventB-end-transmission-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EndTransmission_flag.bum" ;
+    ebcov:rodinElement "endTransmission" ;
+    ebcov:refines "endTransmission" ;
+    ebcov:guard "phase=open" ;
+    ebcov:action "phase ≔ concluded" ;
+    ebcov:action "doneFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: open, after concluded. The concrete event sets the flag as the phase becomes concluded."@en ;
+    rdfs:label "end-transmission refinement"@en .
+ascii:EventB-end-transmission-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EndTransmission_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals concluded exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "end-transmission gluing invariant"@en .
+ascii:EventB-end-transmission-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EndTransmission_flag.bum" ;
+    ebcov:rodinElement "doneFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the after-state concluded. The variable is not a gUFO class."@en ;
+    rdfs:label "end-transmission flag"@en .
+ascii:EventB-end-block-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AsciiEndBlock.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition open blockEnded. Axiom phases partitions Phase into open and blockEnded. The constants are machine state. They are not a gUFO class and not a second enumeration of an OWL class."@en ;
+    rdfs:label "end-block phase"@en .
+ascii:EventB-end-block a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "EndBlock.bum" ;
+    ebcov:rodinElement "endBlock" ;
+    ebcov:guard "phase=open" ;
+    ebcov:action "phase ≔ blockEnded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: open, after blockEnded. Clause 5.2 marks the end of a communication block. The character that occasions the step stays in the OWL module. This event does not redeclare that class."@en ;
+    rdfs:label "end-block event"@en .
+ascii:EventB-end-block-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EndBlock_flag.bum" ;
+    ebcov:rodinElement "endBlock" ;
+    ebcov:refines "endBlock" ;
+    ebcov:guard "phase=open" ;
+    ebcov:action "phase ≔ blockEnded" ;
+    ebcov:action "doneFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: open, after blockEnded. The concrete event sets the flag as the phase becomes blockEnded."@en ;
+    rdfs:label "end-block refinement"@en .
+ascii:EventB-end-block-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EndBlock_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals blockEnded exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "end-block gluing invariant"@en .
+ascii:EventB-end-block-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EndBlock_flag.bum" ;
+    ebcov:rodinElement "doneFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the after-state blockEnded. The variable is not a gUFO class."@en ;
+    rdfs:label "end-block flag"@en .
+ascii:EventB-international-use-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AsciiInternationalUse.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition withheld permitted. Axiom phases partitions Phase into withheld and permitted. The constants are machine state. They are not a gUFO class and not a second enumeration of an OWL class."@en ;
+    rdfs:label "international-use phase"@en .
+ascii:EventB-international-use a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "InternationalUse.bum" ;
+    ebcov:rodinElement "useInternational" ;
+    ebcov:guard "phase=withheld" ;
+    ebcov:guard "agreed∈BOOL" ;
+    ebcov:guard "agreed=TRUE" ;
+    ebcov:action "phase ≔ permitted" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: withheld, after permitted. Clause 4.2 withholds the marked graphics from international interchange until the sender and the recipient agree. The character that occasions the step stays in the OWL module. This event does not redeclare that class."@en ;
+    rdfs:label "international-use event"@en .
+ascii:EventB-international-use-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InternationalUse_flag.bum" ;
+    ebcov:rodinElement "useInternational" ;
+    ebcov:refines "useInternational" ;
+    ebcov:guard "phase=withheld" ;
+    ebcov:guard "agreed∈BOOL" ;
+    ebcov:guard "agreed=TRUE" ;
+    ebcov:action "phase ≔ permitted" ;
+    ebcov:action "doneFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: withheld, after permitted. The concrete event sets the flag as the phase becomes permitted."@en ;
+    rdfs:label "international-use refinement"@en .
+ascii:EventB-international-use-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InternationalUse_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals permitted exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "international-use gluing invariant"@en .
+ascii:EventB-international-use-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InternationalUse_flag.bum" ;
+    ebcov:rodinElement "doneFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the after-state permitted. The variable is not a gUFO class."@en ;
+    rdfs:label "international-use flag"@en .
+
+ascii:EventB-high-bit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ascii:NetworkInterchangeByte ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#NetworkInterchangeByte; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/ascii#highOrderBit. The opening of RFC 20 keeps the high-order bit of an interchange byte clear. That value is part of the byte. It is not a phase."@en ;
+    rdfs:label "high-order bit"@en .
+
+ascii:EventB-low-seven a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ascii:NetworkInterchangeByte ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#NetworkInterchangeByte; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/ascii#lowSevenBits. The low seven bits of an interchange byte are its code. The position class is declared in the code module, which the language module does not import, so this row does not take that class as a carrier."@en ;
+    rdfs:label "low seven bits"@en .
+
+ascii:EventB-host-use a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ascii:InterchangeUse ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#InterchangeUse; class: Classification; claim: inherence https://hiltonroscoe.com/ns/gufo/ascii#InterchangeUse. The opening says this code is the code on host-to-host primary connections. That setting is part of the interchange use. It does not change a byte."@en ;
+    rdfs:label "host-host use"@en .
+
+ascii:EventB-host-break a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The opening says the receiving host defines the break character and gives two examples. The edition does not choose one character."@en ;
+    rdfs:label "host break"@en .
+
+ascii:EventB-scope a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ascii:CodedCharacterSet ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#CodedCharacterSet; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. Clause 1 states the set for general interchange. That is what the set is, with no before and no after."@en ;
+    rdfs:label "scope"@en .
+
+ascii:EventB-positions a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ascii:CodePosition ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#CodePosition; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/ascii#CodePosition. Clause 2 is the closed table of 128 positions. The positions are present together."@en ;
+    rdfs:label "code positions"@en .
+
+ascii:EventB-assignment a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ascii:CodePosition ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#CodePosition; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/ascii#assignedCharacter. Clause 2 places one character at each position. The character class is declared in the characters module, which the code module does not import, so the subject stays the position. The link stays in the code module."@en ;
+    rdfs:label "assigned character"@en .
+
+ascii:EventB-bit-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ascii:CodePosition ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#CodePosition; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/ascii#column. Clause 3 forms the column from b7, b6, and b5, and the row from b4, b3, b2, and b1, with b7 the high-order bit and b1 the low-order bit. Those values are part of the position."@en ;
+    rdfs:label "bit order"@en .
+
+ascii:EventB-designation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ascii:EditionDesignation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#EditionDesignation; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/ascii#statedIssue. Clause 3 lets ASCII or USASCII name the code, reads the bare name as the latest issue, and lets a year suffix name one issue. That is how the name is read. It does not replace the table."@en ;
+    rdfs:label "edition designation"@en .
+
+ascii:EventB-controls a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ascii:ControlCharacter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#ControlCharacter; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/ascii#ControlCharacter. Clause 4.1 lists the controls in columns 0 and 1. The list is a closed enumeration."@en ;
+    rdfs:label "control enumeration"@en .
+
+ascii:EventB-delete-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ascii:DeleteCharacter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#DeleteCharacter; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/ascii#ControlCharacter. Clauses 4.1 and 5.2 say delete is not a control character. That disjointness stays in the characters module."@en ;
+    rdfs:label "delete is not a control"@en .
+
+ascii:EventB-graphics a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ascii:GraphicCharacter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#GraphicCharacter; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/ascii#GraphicCharacter. Clause 4.2 lists the graphics. The list is a closed enumeration."@en ;
+    rdfs:label "graphic enumeration"@en .
+
+ascii:EventB-diacritics a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ascii:DiacriticalGraphic ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#DiacriticalGraphic; class: Undetermined; claim: unresolved. Clause 4.2 points the diacritical use of six graphics at an appendix. The pinned text does not contain that appendix, so this edition states no after-state for that use."@en ;
+    rdfs:label "diacritical marks"@en .
+
+ascii:EventB-pounds a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ascii:ApplicationSubstitute ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#ApplicationSubstitute; class: Undetermined; claim: unresolved. Clause 4.2 permits a pounds-sterling sign at column 2 row 3 when the number sign is not required. The edition does not choose that substitute."@en ;
+    rdfs:label "pounds sterling"@en .
+
+ascii:EventB-categories a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ascii:FormatEffector ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#FormatEffector; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/ascii#CommunicationControl. Clauses 4.1 and 5.1 name communication controls, format effectors, and information separators, and clause 5.3 includes space among the format effectors. Membership in those groups stays in the characters module. The forward step of space is a separate sentence."@en ;
+    rdfs:label "control categories"@en .
+
+ascii:EventB-separators a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ascii:InformationSeparator ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#InformationSeparator; class: Shape; claim: order file group record unit. Clauses 5.1 and 5.2 order the four separators from file, through group and record, to unit. The four characters are present together. The shape is not a phase."@en ;
+    rdfs:label "separator hierarchy"@en .
+
+ascii:EventB-separator-extent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ascii:InformationSeparator ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#InformationSeparator; class: Undetermined; claim: unresolved. Clause 5.2 does not specify the content or the length of a file, a group, a record, or a unit."@en ;
+    rdfs:label "separator extent"@en .
+
+ascii:EventB-nul-fill a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.2 says null may serve as time fill and as media fill. The edition does not choose one of those uses."@en ;
+    rdfs:label "null fill"@en .
+
+ascii:EventB-enquiry-use a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.2 says enquiry may ask for identification, for station status, or for both. The edition does not choose one response."@en ;
+    rdfs:label "enquiry use"@en .
+
+ascii:EventB-bell-device a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.2 says bell may control an alarm or an attention device. The edition does not choose a device effect."@en ;
+    rdfs:label "bell device"@en .
+
+ascii:EventB-new-line a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ascii:NewLineAgreement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#NewLineAgreement; class: Undetermined; claim: unresolved. Clause 5.2 says line feed may mean a move to the first position of the next line where the parties agree. The edition does not choose that reading. The move to the next line is a separate sentence."@en ;
+    rdfs:label "new line"@en .
+
+ascii:EventB-horizontal-tab a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.2 moves the printing position to the next predetermined position along the line. This edition does not choose those positions."@en ;
+    rdfs:label "horizontal tab"@en .
+
+ascii:EventB-vertical-tab a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.2 moves the printing position to the next predetermined line. This edition does not choose those lines."@en ;
+    rdfs:label "vertical tab"@en .
+
+ascii:EventB-form-feed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.2 moves the printing position to the first predetermined line of the next form. This edition does not choose that line."@en ;
+    rdfs:label "form feed"@en .
+
+ascii:EventB-data-link-escape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.2 changes the meaning of a limited number of following characters for supplementary controls. Clause 6.1 leaves code-extension technique undefined, and this sentence does not choose the number or the new meaning."@en ;
+    rdfs:label "data link escape"@en .
+
+ascii:EventB-device-controls a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.2 uses the four device controls to switch ancillary devices on or off and prefers the fourth when a single stop is required. The edition does not assign one after-state to each control."@en ;
+    rdfs:label "device controls"@en .
+
+ascii:EventB-synchronous-idle a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.2 says synchronous idle may achieve or retain synchronism. The edition does not choose which of those occurs."@en ;
+    rdfs:label "synchronous idle"@en .
+
+ascii:EventB-cancel a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.2 says the accompanying data is in error or is to be disregarded. The edition does not choose one of those outcomes."@en ;
+    rdfs:label "cancel"@en .
+
+ascii:EventB-end-of-medium a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.2 says end of medium may identify the physical end or the end of the wanted portion, and that its position need not be the physical end. The edition does not choose one end."@en ;
+    rdfs:label "end of medium"@en .
+
+ascii:EventB-substitute a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.2 says substitute may replace a character found invalid or in error. The edition does not require that replacement."@en ;
+    rdfs:label "substitute"@en .
+
+ascii:EventB-escape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.2 makes escape a prefix for a limited number of following characters. Clause 6.1 leaves the extension technique undefined, and this sentence does not choose the number or the supplementary characters."@en ;
+    rdfs:label "escape"@en .
+
+ascii:EventB-undefined a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ascii:OutOfScopeTopic ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#OutOfScopeTopic; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/ascii#CodePosition. Clause 6.1 leaves recording, redundancy, error control, communication structure, communication formats, code extension, and pictures of controls undefined. Those topics are not positions of the set. They have no after-state in this edition."@en ;
+    rdfs:label "topics left undefined"@en .
+
+ascii:EventB-deviation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ascii:Deviation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#Deviation; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/ascii#CodePosition. Clause 6.2 treats a deviation as something other than a position of the set. That disjointness stays in the constraints module."@en ;
+    rdfs:label "deviation"@en .
+
+ascii:EventB-deviation-effect a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ascii:Deviation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#Deviation; class: Undetermined; claim: unresolved. Clause 6.2 says a deviation may cause serious difficulty in interchange and should be used only with the parties aware. The edition does not name one outcome."@en ;
+    rdfs:label "deviation effect"@en .
+
+ascii:EventB-collation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ascii:CodePosition ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#CodePosition; class: Shape; claim: order binary value. Clause 6.3 orders any two characters by their binary values. The positions are present together. The shape is not a phase."@en ;
+    rdfs:label "collation order"@en .
+
+ascii:EventB-styling a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject ascii:ApplicationStyling ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#ApplicationStyling; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/ascii#Character. Clause 6.4 does not prescribe a type style. A style is not a character of the code."@en ;
+    rdfs:label "application styling"@en .
+
+ascii:EventB-graphic-meaning a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject ascii:GraphicCharacter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/ascii#GraphicCharacter; class: Undetermined; claim: unresolved. Clause 6.4 prescribes no meaning for a graphic beyond what its users understand, and it only offers distinctive styling, such as a logical-or or logical-not shape, as an application choice."@en ;
+    rdfs:label "graphic meaning"@en .
+
+ascii:EventB-appendixes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 6.5 says the appendixes add design and use information. The pinned text does not contain those appendixes, so this edition states no after-state for them."@en ;
+    rdfs:label "appendixes"@en .

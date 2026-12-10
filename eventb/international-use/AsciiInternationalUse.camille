@@ -1,0 +1,13 @@
+context AsciiInternationalUse /* Shallow phase for 4.2. withheld or permitted. Agreement is not a second graphic class. The constants are machine state, not a gUFO class and not a second enumeration of an OWL class. This context extends nothing. */
+
+sets
+  Phase /* withheld or permitted. Agreement is not a second graphic class. */
+
+constants
+  withheld
+  permitted
+
+axioms
+  @phases partition(Phase,{withheld},{permitted}) /* The two phases are distinct and exhaust Phase. */
+
+end

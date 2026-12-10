@@ -1,0 +1,24 @@
+machine DeleteMark /* Clause 5.2 obliterates an unwanted mark on perforated tape. */
+
+sees AsciiDelete
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ marked
+  end
+
+  event deleteMark /* Clause 5.2 obliterates an unwanted mark on perforated tape. */
+  where
+  @grd_phase phase=marked
+  then
+  @act_phase phase ≔ obliterated
+  end
+
+end

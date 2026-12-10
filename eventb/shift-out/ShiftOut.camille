@@ -1,0 +1,24 @@
+machine ShiftOut /* Clause 5.2 requires the combinations that follow shift out to be read outside the standard table. */
+
+sees AsciiShiftOut
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ standard
+  end
+
+  event shiftOut /* Clause 5.2 requires the combinations that follow shift out to be read outside the standard table. */
+  where
+  @grd_phase phase=standard
+  then
+  @act_phase phase ≔ outside
+  end
+
+end

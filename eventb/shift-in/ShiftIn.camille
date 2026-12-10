@@ -1,0 +1,24 @@
+machine ShiftIn /* Clause 5.2 requires the combinations that follow shift in to be read by the standard table. */
+
+sees AsciiShiftIn
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ outside
+  end
+
+  event shiftIn /* Clause 5.2 requires the combinations that follow shift in to be read by the standard table. */
+  where
+  @grd_phase phase=outside
+  then
+  @act_phase phase ≔ standard
+  end
+
+end

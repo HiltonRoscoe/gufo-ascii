@@ -1,0 +1,32 @@
+machine SpaceAdvance_flag /* Superposition. phase is retained. doneFlag records that the after-state holds. The gluing invariant is phase = forward exactly when doneFlag is TRUE. */
+
+refines SpaceAdvance
+
+sees AsciiSpace
+
+variables
+  phase /* Retained from SpaceAdvance. */
+  doneFlag /* The after-state holds. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag doneFlag∈BOOL
+  @glue phase=forward⇔doneFlag=TRUE /* Gluing invariant. The flag is true exactly in the after-state. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ placed
+  @init_flag doneFlag ≔ FALSE
+  end
+
+  event spaceAdvance /* Same enabling condition as the abstract event. Sets the flag as the phase becomes forward. */
+  refines spaceAdvance
+  where
+  @grd_phase phase=placed
+  then
+  @act_phase phase ≔ forward
+  @act_flag doneFlag ≔ TRUE
+  end
+
+end

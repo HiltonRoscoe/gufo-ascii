@@ -1,0 +1,24 @@
+machine EndBlock /* Clause 5.2 marks the end of a communication block. */
+
+sees AsciiEndBlock
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  end
+
+  event endBlock /* Clause 5.2 marks the end of a communication block. */
+  where
+  @grd_phase phase=open
+  then
+  @act_phase phase ≔ blockEnded
+  end
+
+end

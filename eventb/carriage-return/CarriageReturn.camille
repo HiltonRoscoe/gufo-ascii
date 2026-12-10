@@ -1,0 +1,24 @@
+machine CarriageReturn /* Clause 5.2 moves the printing position to the first position on the same line. */
+
+sees AsciiCarriageReturn
+
+variables
+  phase /* Current phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ placed
+  end
+
+  event carriageReturn /* Clause 5.2 moves the printing position to the first position on the same line. */
+  where
+  @grd_phase phase=placed
+  then
+  @act_phase phase ≔ lineStart
+  end
+
+end
