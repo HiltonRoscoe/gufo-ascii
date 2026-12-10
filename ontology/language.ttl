@@ -1,0 +1,141 @@
+@prefix ascii: <https://hiltonroscoe.com/ns/gufo/ascii#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#language> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ascii#> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:label "gUFO-ASCII language"@en ;
+    rdfs:comment """
+        Modeled edition: RFC 20, 16 October 1969, copying the USAS X3.4-1968 code table.
+        The spine imports http://purl.org/nemo/gufo# and
+        https://hiltonroscoe.com/ns/gufo/markup# and no other ontology.
+        Those two imports are not reference-table rows.
+
+        USAS X3.4-1968. The RFC copies that table. No ontology models that edition.
+        T4 citation: markup:ReferencedPublication. No class of that document is
+        declared in this namespace. The code classes belong here because the RFC
+        states that table.
+
+        ANSI X3.4, undated. The family track identifier. It names neither the
+        1968 edition nor the 1986 edition. T4 citation. Not an import.
+
+        ANSI X3.4-1986. A later national edition named by the family, not the
+        edition this RFC copies. The bare name ASCII ordinarily meaning the
+        latest issue does not make the 1986 axioms hold, and the edition strings
+        do not match. T4 citation. Not an import. Not a subclass.
+
+        ECMA-6, the ISO 7-bit set. A different standard grouped in the family.
+        T4 citation. Not an import. No ECMA class is declared here.
+
+        The RFC info page is the same document as the modeled edition.
+        The appendixes named in the notes are not in the pinned text. T4 citation.
+        Their rules are not axioms. Grove, XDM, functions, serialization, XML,
+        SGML, and Unicode are not incorporated.
+    """@en .
+
+ascii:CodedCharacterSet a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    owl:disjointWith gufo:Object ;
+    rdfs:comment "Restated locally: the imported formal-language class is already disjoint with objects, and a probe sees this axiom directly."@en ;
+    rdfs:label "coded character set"@en ;
+    skos:definition "The seven-bit coded character set stated for interchange, with one character at each of the 128 positions."@en ;
+    cov:clauseNumber "1" .
+
+ascii:EditionDesignation a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "edition designation"@en ;
+    skos:definition "A year-marked issue of the coded set."@en ;
+    rdfs:comment "The table stated here is the 1968 issue copied by the modeled Internet Standard. A later issue is not inferred to have the same axioms."@en ;
+    cov:clauseNumber "3" .
+
+ascii:statedIssue a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "stated issue"@en ;
+    skos:definition "Relates the coded set to the dated issue whose table it states."@en ;
+    rdfs:domain ascii:CodedCharacterSet ;
+    rdfs:range ascii:EditionDesignation ;
+    cov:clauseNumber "3" .
+
+ascii:NetworkInterchangeByte a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ascii:highOrderBit ; owl:hasValue 0 ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ascii:lowSevenBits ; owl:qualifiedCardinality 1 ; owl:onClass ascii:CodePosition ] ;
+    rdfs:label "network interchange byte"@en ;
+    skos:definition "An eight-bit byte that carries one seven-bit code in the low-order bits and keeps the high-order bit clear."@en ;
+    cov:clauseNumber "0" .
+
+ascii:highOrderBit a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "high-order bit"@en ;
+    skos:definition "The extra bit of an eight-bit interchange byte. The interchange form keeps it clear."@en ;
+    rdfs:domain ascii:NetworkInterchangeByte ;
+    rdfs:range xsd:integer ;
+    cov:clauseNumber "0" .
+
+ascii:lowSevenBits a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "low seven bits"@en ;
+    skos:definition "The code position carried in an interchange byte."@en ;
+    rdfs:domain ascii:NetworkInterchangeByte ;
+    rdfs:range ascii:CodePosition ;
+    cov:clauseNumber "0" .
+
+ascii:HighOrderBitConstraint a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "high-order bit constraint"@en ;
+    skos:definition "The rule that an interchange byte keeps its high-order bit clear."@en ;
+    cov:clauseNumber "0" .
+
+ascii:HighBitViolation a owl:Class, gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty markup:violates ; owl:hasValue ascii:highBitClear ] ;
+    rdfs:label "high-bit violation"@en ;
+    skos:definition "A situation in which an interchange byte has its high-order bit set."@en ;
+    cov:clauseNumber "0" .
+
+ascii:ReceivingHost a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "receiving host"@en ;
+    skos:definition "A host that receives an interchange and selects its own break character."@en ;
+    cov:clauseNumber "0" .
+
+ascii:HostBreakConvention a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:Relator ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ascii:chosenBreak ; owl:qualifiedCardinality 1 ; owl:onClass ascii:Character ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ascii:adoptedBy ; owl:someValuesFrom ascii:ReceivingHost ] ;
+    rdfs:label "host break convention"@en ;
+    skos:definition "A relationship in which one receiving host selects one code character as its break."@en ;
+    rdfs:comment "The coded set does not fix one break character for every host."@en ;
+    cov:clauseNumber "0" .
+
+ascii:chosenBreak a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "chosen break"@en ;
+    skos:definition "The code character a host uses to end a line."@en ;
+    rdfs:domain ascii:HostBreakConvention ;
+    rdfs:range ascii:Character ;
+    cov:clauseNumber "0" .
+
+ascii:adoptedBy a owl:ObjectProperty ;
+    rdfs:label "adopted by"@en ;
+    skos:definition "The host that adopts a break convention."@en ;
+    rdfs:domain ascii:HostBreakConvention ;
+    rdfs:range ascii:ReceivingHost ;
+    cov:clauseNumber "0" .
+
+ascii:InterchangeUse a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "interchange use"@en ;
+    skos:definition "A setting in which the coded set is the code on the wire."@en ;
+    cov:clauseNumber "0" .
+
+ascii:usedOn a owl:ObjectProperty ;
+    rdfs:label "used on"@en ;
+    skos:definition "Relates the coded set to a setting that uses it."@en ;
+    rdfs:domain ascii:CodedCharacterSet ;
+    rdfs:range ascii:InterchangeUse ;
+    cov:clauseNumber "0" .

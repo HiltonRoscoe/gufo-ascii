@@ -1,0 +1,39 @@
+@prefix ascii: <https://hiltonroscoe.com/ns/gufo/ascii#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#coverage> a owl:Ontology ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:label "gUFO-ASCII clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Not part of the reasoned ontology."@en .
+
+ascii:Coverage-0 a cov:ClauseCoverage ; cov:clauseNumber "0" ; cov:status "encoded" ;
+    cov:addressedBy ascii:NetworkInterchangeByte , ascii:HostBreakConvention , ascii:rfc20 .
+ascii:Coverage-1 a cov:ClauseCoverage ; cov:clauseNumber "1" ; cov:status "encoded" ;
+    cov:addressedBy ascii:CodedCharacterSet .
+ascii:Coverage-2 a cov:ClauseCoverage ; cov:clauseNumber "2" ; cov:status "encoded" ;
+    cov:addressedBy ascii:CodePosition , ascii:assignedCharacter .
+ascii:Coverage-3 a cov:ClauseCoverage ; cov:clauseNumber "3" ; cov:status "encoded" ;
+    cov:addressedBy ascii:EditionDesignation , ascii:b7 , ascii:column , ascii:row .
+ascii:Coverage-4-1 a cov:ClauseCoverage ; cov:clauseNumber "4.1" ; cov:status "encoded" ;
+    cov:addressedBy ascii:ControlCharacter , ascii:DeleteCharacter .
+ascii:Coverage-4-2 a cov:ClauseCoverage ; cov:clauseNumber "4.2" ; cov:status "encoded" ;
+    cov:addressedBy ascii:GraphicCharacter , ascii:InternationalAgreementGraphic , ascii:permittedSubstitute .
+ascii:Coverage-5-1 a cov:ClauseCoverage ; cov:clauseNumber "5.1" ; cov:status "encoded" ;
+    cov:addressedBy ascii:CommunicationControl , ascii:FormatEffector , ascii:InformationSeparator .
+ascii:Coverage-5-2 a cov:ClauseCoverage ; cov:clauseNumber "5.2" ; cov:status "encoded" ;
+    cov:addressedBy ascii:ShiftedSpan , ascii:moreInclusiveThan , ascii:NewLineAgreement .
+ascii:Coverage-5-3 a cov:ClauseCoverage ; cov:clauseNumber "5.3" ; cov:status "encoded" ;
+    cov:addressedBy ascii:space , ascii:FormatEffector .
+ascii:Coverage-6-1 a cov:ClauseCoverage ; cov:clauseNumber "6.1" ; cov:status "encoded" ;
+    cov:addressedBy ascii:OutOfScopeTopic , ascii:doesNotDefine .
+ascii:Coverage-6-2 a cov:ClauseCoverage ; cov:clauseNumber "6.2" ; cov:status "encoded" ;
+    cov:addressedBy ascii:Deviation .
+ascii:Coverage-6-3 a cov:ClauseCoverage ; cov:clauseNumber "6.3" ; cov:status "encoded" ;
+    cov:addressedBy ascii:collatesBefore .
+ascii:Coverage-6-4 a cov:ClauseCoverage ; cov:clauseNumber "6.4" ; cov:status "encoded" ;
+    cov:addressedBy ascii:ApplicationStyling .
+ascii:Coverage-6-5 a cov:ClauseCoverage ; cov:clauseNumber "6.5" ; cov:status "encoded" ;
+    cov:addressedBy ascii:usasAppendixes .

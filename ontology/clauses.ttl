@@ -1,0 +1,47 @@
+@prefix ascii: <https://hiltonroscoe.com/ns/gufo/ascii#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#clauses> a owl:Ontology ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:label "gUFO-ASCII clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration. Numbers and headings only. Not part of the reasoned ontology. Terms are https://hiltonroscoe.com/ns/gufo/coverage#."@en .
+
+ascii:Clause-title a cov:Clause ; cov:clauseNumber "title" ; cov:isLeaf false ; cov:owningPhase "P2" ;
+    cov:clauseTitle "ASCII format for Network Interchange" ; cov:isNormative true .
+ascii:Clause-0 a cov:Clause ; cov:clauseNumber "0" ; cov:isLeaf true ; cov:owningPhase "P2" ;
+    cov:parentClause ascii:Clause-title ; cov:clauseTitle "Network interchange" ; cov:isNormative true .
+ascii:Clause-1 a cov:Clause ; cov:clauseNumber "1" ; cov:isLeaf true ; cov:owningPhase "P2" ;
+    cov:parentClause ascii:Clause-title ; cov:clauseTitle "Scope" ; cov:isNormative true .
+ascii:Clause-2 a cov:Clause ; cov:clauseNumber "2" ; cov:isLeaf true ; cov:owningPhase "P3" ;
+    cov:parentClause ascii:Clause-title ; cov:clauseTitle "Standard Code" ; cov:isNormative true .
+ascii:Clause-3 a cov:Clause ; cov:clauseNumber "3" ; cov:isLeaf true ; cov:owningPhase "P3" ;
+    cov:parentClause ascii:Clause-title ; cov:clauseTitle "Character Representation and Code Identification" ; cov:isNormative true .
+ascii:Clause-4 a cov:Clause ; cov:clauseNumber "4" ; cov:isLeaf false ; cov:owningPhase "P4" ;
+    cov:parentClause ascii:Clause-title ; cov:clauseTitle "Legend" ; cov:isNormative true .
+ascii:Clause-4-1 a cov:Clause ; cov:clauseNumber "4.1" ; cov:isLeaf true ; cov:owningPhase "P4" ;
+    cov:parentClause ascii:Clause-4 ; cov:clauseTitle "Control Characters" ; cov:isNormative true .
+ascii:Clause-4-2 a cov:Clause ; cov:clauseNumber "4.2" ; cov:isLeaf true ; cov:owningPhase "P4" ;
+    cov:parentClause ascii:Clause-4 ; cov:clauseTitle "Graphic Characters" ; cov:isNormative true .
+ascii:Clause-5 a cov:Clause ; cov:clauseNumber "5" ; cov:isLeaf false ; cov:owningPhase "P4" ;
+    cov:parentClause ascii:Clause-title ; cov:clauseTitle "Definitions" ; cov:isNormative true .
+ascii:Clause-5-1 a cov:Clause ; cov:clauseNumber "5.1" ; cov:isLeaf true ; cov:owningPhase "P4" ;
+    cov:parentClause ascii:Clause-5 ; cov:clauseTitle "General" ; cov:isNormative true .
+ascii:Clause-5-2 a cov:Clause ; cov:clauseNumber "5.2" ; cov:isLeaf true ; cov:owningPhase "P4" ;
+    cov:parentClause ascii:Clause-5 ; cov:clauseTitle "Control Characters" ; cov:isNormative true .
+ascii:Clause-5-3 a cov:Clause ; cov:clauseNumber "5.3" ; cov:isLeaf true ; cov:owningPhase "P4" ;
+    cov:parentClause ascii:Clause-5 ; cov:clauseTitle "Graphic Characters" ; cov:isNormative true .
+ascii:Clause-6 a cov:Clause ; cov:clauseNumber "6" ; cov:isLeaf false ; cov:owningPhase "P5" ;
+    cov:parentClause ascii:Clause-title ; cov:clauseTitle "General Considerations" ; cov:isNormative true .
+ascii:Clause-6-1 a cov:Clause ; cov:clauseNumber "6.1" ; cov:isLeaf true ; cov:owningPhase "P5" ;
+    cov:parentClause ascii:Clause-6 ; cov:clauseTitle "Topics left undefined" ; cov:isNormative true .
+ascii:Clause-6-2 a cov:Clause ; cov:clauseNumber "6.2" ; cov:isLeaf true ; cov:owningPhase "P5" ;
+    cov:parentClause ascii:Clause-6 ; cov:clauseTitle "Deviations" ; cov:isNormative true .
+ascii:Clause-6-3 a cov:Clause ; cov:clauseNumber "6.3" ; cov:isLeaf true ; cov:owningPhase "P5" ;
+    cov:parentClause ascii:Clause-6 ; cov:clauseTitle "Collation" ; cov:isNormative true .
+ascii:Clause-6-4 a cov:Clause ; cov:clauseNumber "6.4" ; cov:isLeaf true ; cov:owningPhase "P5" ;
+    cov:parentClause ascii:Clause-6 ; cov:clauseTitle "Prescribed meaning and styling" ; cov:isNormative true .
+ascii:Clause-6-5 a cov:Clause ; cov:clauseNumber "6.5" ; cov:isLeaf true ; cov:owningPhase "P5" ;
+    cov:parentClause ascii:Clause-6 ; cov:clauseTitle "Appendixes" ; cov:isNormative true .

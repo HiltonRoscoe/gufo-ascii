@@ -1,0 +1,77 @@
+@prefix ascii: <https://hiltonroscoe.com/ns/gufo/ascii#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ascii#> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:label "gUFO-ASCII citation record"@en ;
+    rdfs:comment """
+        Modeled edition: RFC 20, 16 October 1969, copying the USAS X3.4-1968 code table.
+        The spine imports http://purl.org/nemo/gufo# and
+        https://hiltonroscoe.com/ns/gufo/markup# and no other ontology.
+        Those two imports are not reference-table rows.
+
+        USAS X3.4-1968. The RFC copies that table. No ontology models that edition.
+        T4 citation: markup:ReferencedPublication. No class of that document is
+        declared in this namespace. The code classes belong here because the RFC
+        states that table.
+
+        ANSI X3.4, undated. The family track identifier. It names neither the
+        1968 edition nor the 1986 edition. T4 citation. Not an import.
+
+        ANSI X3.4-1986. A later national edition named by the family, not the
+        edition this RFC copies. The bare name ASCII ordinarily meaning the
+        latest issue does not make the 1986 axioms hold, and the edition strings
+        do not match. T4 citation. Not an import. Not a subclass.
+
+        ECMA-6, the ISO 7-bit set. A different standard grouped in the family.
+        T4 citation. Not an import. No ECMA class is declared here.
+
+        The RFC info page is the same document as the modeled edition.
+        The appendixes named in the notes are not in the pinned text. T4 citation.
+        Their rules are not axioms. Grove, XDM, functions, serialization, XML,
+        SGML, and Unicode are not incorporated.
+    """@en .
+
+ascii:cites a owl:ObjectProperty ;
+    rdfs:label "cites"@en ;
+    skos:definition "Relates this publication to another publication it names. This is not an amendment and not an import."@en ;
+    rdfs:domain markup:NormativePublication ;
+    rdfs:range markup:ReferencedPublication .
+
+ascii:hasUnreproducedPart a owl:ObjectProperty ;
+    rdfs:label "has unreproduced part"@en ;
+    skos:definition "Relates a cited publication to a part the pinned text names and does not contain."@en ;
+    rdfs:domain markup:ReferencedPublication ;
+    rdfs:range markup:ReferencedPublication .
+
+ascii:usasX341968 a markup:NormativePublication, markup:ReferencedPublication ;
+    rdfs:label "USAS X3.4-1968"@en ;
+    skos:definition "The 1968 USA standard whose code table the modeled Internet Standard copies. No ontology models that edition."@en .
+
+ascii:ansiX34 a markup:NormativePublication, markup:ReferencedPublication ;
+    rdfs:label "ANSI X3.4"@en ;
+    skos:definition "The undated national identifier recorded for this family. It is not a dated edition."@en .
+
+ascii:ansiX341986 a markup:NormativePublication, markup:ReferencedPublication ;
+    rdfs:label "ANSI X3.4-1986"@en ;
+    skos:definition "The 1986 national edition. This ontology does not model it."@en .
+
+ascii:ecma6 a markup:NormativePublication, markup:ReferencedPublication ;
+    rdfs:label "ECMA-6"@en ;
+    skos:definition "The ECMA edition of the ISO 7-bit coded character set. It is a different standard from the US-ASCII table stated here."@en .
+
+ascii:usasAppendixes a markup:NormativePublication, markup:ReferencedPublication ;
+    rdfs:label "USAS X3.4-1968 appendixes"@en ;
+    skos:definition "Appendixes of the 1968 USA standard. The pinned Internet Standard names them and does not contain them, so their rules are not axioms."@en .
+
+ascii:rfc20 ascii:cites ascii:usasX341968 , ascii:ansiX34 , ascii:ansiX341986 , ascii:ecma6 .
+ascii:usasX341968 ascii:hasUnreproducedPart ascii:usasAppendixes .

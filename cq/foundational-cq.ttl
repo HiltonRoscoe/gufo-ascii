@@ -1,0 +1,187 @@
+@prefix ascii: <https://hiltonroscoe.com/ns/gufo/ascii#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/ascii#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-ASCII competency questions"@en ;
+    rdfs:comment "The spine questions check the two imports. Later questions check the coded set, including one negative probe for each phase module."@en .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/ascii#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/ascii#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#cq-defines> a cq:Question ;
+    cq:id "publication-defines-code" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ascii: <https://hiltonroscoe.com/ns/gufo/ascii#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { ascii:rfc20 markup:defines ascii:usAscii }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#cq-k> a cq:Question ;
+    cq:id "k-column-row-bits" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ascii: <https://hiltonroscoe.com/ns/gufo/ascii#>
+        ASK {
+          ascii:p4-11 ascii:column 4 ; ascii:row 11 ; ascii:codeValue 75 ;
+            ascii:assignedCharacter ascii:latinCapitalK ;
+            ascii:b7 1 ; ascii:b6 0 ; ascii:b5 0 ; ascii:b4 1 ; ascii:b3 0 ; ascii:b2 1 ; ascii:b1 1 .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#cq-dollar> a cq:Question ;
+    cq:id "dollar-is-standard" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ascii: <https://hiltonroscoe.com/ns/gufo/ascii#>
+        ASK { ascii:p2-4 ascii:assignedCharacter ascii:dollarSign }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#cq-breaks> a cq:Question ;
+    cq:id "two-host-breaks" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 2 ;
+    cq:sparql """
+        PREFIX ascii: <https://hiltonroscoe.com/ns/gufo/ascii#>
+        SELECT ?character WHERE {
+          ?convention a ascii:HostBreakConvention ; ascii:chosenBreak ?character .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#cq-order> a cq:Question ;
+    cq:id "binary-collation" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ascii: <https://hiltonroscoe.com/ns/gufo/ascii#>
+        ASK { ascii:p0-0 ascii:collatesBefore ascii:p7-15 }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#cq-separators> a cq:Question ;
+    cq:id "separator-hierarchy" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ascii: <https://hiltonroscoe.com/ns/gufo/ascii#>
+        ASK { ascii:fileSeparator ascii:moreInclusiveThan ascii:unitSeparator }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#cq-byte> a cq:Question ;
+    cq:id "sample-byte-clear" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ascii: <https://hiltonroscoe.com/ns/gufo/ascii#>
+        ASK { ascii:sampleByte a ascii:NetworkInterchangeByte ; ascii:highOrderBit 0 ; ascii:lowSevenBits ascii:p4-11 }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#cq-del> a cq:Question ;
+    cq:id "del-not-control" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left ascii:DeleteCharacter ;
+    cq:right ascii:ControlCharacter .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#cq-graphic> a cq:Question ;
+    cq:id "graphic-not-control" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left ascii:GraphicCharacter ;
+    cq:right ascii:ControlCharacter .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#cq-object> a cq:Question ;
+    cq:id "code-not-object" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix ascii: <https://hiltonroscoe.com/ns/gufo/ascii#> .
+        ascii:usAscii a <http://purl.org/nemo/gufo#Object> .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#cq-high> a cq:Question ;
+    cq:id "high-bit-set" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix ascii: <https://hiltonroscoe.com/ns/gufo/ascii#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        ascii:highOrderBit a owl:DatatypeProperty .
+        ascii:badByte a ascii:NetworkInterchangeByte ; ascii:highOrderBit 1 .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#cq-128> a cq:Question ;
+    cq:id "value-outside-seven-bits" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix ascii: <https://hiltonroscoe.com/ns/gufo/ascii#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        ascii:codeValue a owl:DatatypeProperty .
+        ascii:ghost ascii:codeValue 128 .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#cq-shift> a cq:Question ;
+    cq:id "shift-not-standard-reading" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix ascii: <https://hiltonroscoe.com/ns/gufo/ascii#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        ascii:interpretedUnder a owl:ObjectProperty .
+        ascii:badShift a ascii:ShiftedSpan ; ascii:interpretedUnder ascii:standardReading .
+        ascii:standardReading a ascii:StandardTableInterpretation .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#cq-cycle> a cq:Question ;
+    cq:id "separator-cycle" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix ascii: <https://hiltonroscoe.com/ns/gufo/ascii#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        ascii:moreInclusiveThan a owl:ObjectProperty .
+        ascii:unitSeparator ascii:moreInclusiveThan ascii:fileSeparator .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/ascii#cq-pounds> a cq:Question ;
+    cq:id "pounds-not-standard-assignment" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix ascii: <https://hiltonroscoe.com/ns/gufo/ascii#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        ascii:assignedCharacter a owl:ObjectProperty .
+        ascii:p2-3 ascii:assignedCharacter ascii:poundsSterling .
+        """ .
